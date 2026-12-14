@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { DoctorPhoto } from "@/components/doctor-photo"
 import { PageIntro } from "@/components/page-intro"
-import { doctors, groups, ui, type Doctor } from "@/lib/content"
+import { doctors, groups, type Doctor } from "@/lib/content"
 import { useLang } from "@/lib/language"
 import { cn } from "@/lib/utils"
 
@@ -17,10 +17,10 @@ export function DoctorsView() {
     <div className="pb-20">
       <PageIntro
         kicker={{ en: "Doctors", te: "వైద్యులు" }}
-        title={{ en: "The doctors on the hospital’s posters.", te: "ఆసుపత్రి పోస్టర్ల మీద వైద్యులు." }}
+        title={{ en: "The doctors you can ask for.", te: "మీరు అడగగల వైద్యులు." }}
         lede={{
-          en: "The degree line above each name is what those posters print.",
-          te: "పేరు పైన ఉన్న డిగ్రీ ఆ పోస్టర్లు ముద్రించినది.",
+          en: "Pediatricians for the children, and the other specialists in this building. If you need one of them today, call the desk and ask who is in.",
+          te: "పిల్లల కోసం పిల్లల వైద్యులు, ఈ భవనంలోని ఇతర నిపుణులు. ఈ రోజు వారిలో ఎవరైనా కావాలంటే డెస్క్‌కు కాల్ చేసి ఎవరు ఉన్నారో అడగండి.",
         }}
       />
       <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-5 pt-6">
@@ -38,7 +38,6 @@ export function DoctorsView() {
           </button>
         ))}
       </div>
-      <p className="mx-auto mt-4 max-w-6xl px-5 text-sm text-muted-foreground">{ui.portraits[lang]}</p>
       {visible.length === 0 ? (
         <p className="mx-auto max-w-6xl px-5 py-10">{lang === "te" ? "ఈ విభాగంలో వైద్యులు లేరు." : "No doctor in this group."}</p>
       ) : (

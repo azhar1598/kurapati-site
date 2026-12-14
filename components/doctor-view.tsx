@@ -35,8 +35,8 @@ export function DoctorView({ doctor }: { doctor: Doctor }) {
           <h2 className="font-heading text-3xl tracking-tight">{lang === "te" ? "సన్మానాలు" : "Honours"}</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             {lang === "te"
-              ? "ది హన్స్ ఇండియా 2026లో పేర్కొన్నవి, మరియు 2022 ఐకాన్ ఆఫ్ ఇండియా."
-              : "Named by The Hans India in 2026, plus the 2022 Icon of India."}
+              ? "పిల్లల వైద్యానికి, దాని చుట్టూ ఉన్న సామాజిక పనికి."
+              : "For the pediatric work, and the community work around it."}
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {awards.map((award) => (

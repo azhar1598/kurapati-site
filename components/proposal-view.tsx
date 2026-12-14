@@ -83,7 +83,10 @@ export function ProposalView() {
               <Link className="underline decoration-clay underline-offset-4" href="/doctors">
                 {te ? "వైద్యులు" : "Doctors"}
               </Link>
-              . {te ? "ముద్రించగలిగింది మాత్రమే. లేని డిగ్రీలు ఖాళీ." : "Only what we can print. Missing degrees stay blank."}
+              .{" "}
+              {te
+                ? "తల్లిదండ్రులకు ఎవరు ఉన్నారు, ఈ రోజు ఎవరిని అడగాలి. ఫోటోలు ఎక్కడి నుంచి వచ్చాయో ఆ పేజీ చెప్పదు. అది కింద ఉంది."
+                : "Parents see who is here, and who to ask for today. That page does not say where the photographs came from. That note is below."}
             </li>
             <li>
               <Link className="underline decoration-clay underline-offset-4" href="/parents/tonight">
@@ -113,6 +116,22 @@ export function ProposalView() {
               ? "పేజీ రంగులు డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి: ఊదా #6C30CC, గులాబి #CC68A4. హెడర్, ఫుటర్‌లోని తల్లి-బిడ్డ గుర్తు మీరు పంపిన ఫైల్ నుంచి, ఆ ఫైల్ ఊదా #6237C9, గులాబి #B768A2. దాని పక్కనున్న పదం మాత్రమే మాస్టర్ ఫైల్ కోసం వేచి ఉంది. పాత పిన్‌వీల్ లోగో వాడలేదు."
               : "The page colours follow the department posters: purple #6C30CC and pink #CC68A4. The parent-and-child mark in the header and footer is traced from the logo file you sent, in that file’s purple #6237C9 and pink #B768A2. Only the wordmark beside it still needs your master file. The older pinwheel logo is not used."}
           </p>
+        </section>
+
+        <section id="photographs">
+          <h2 className="font-heading text-3xl tracking-tight">{te ? "ఫోటోలు" : "Photographs"}</h2>
+          <div className="mt-4 space-y-4 leading-relaxed">
+            <p>
+              {te
+                ? "వైద్యుల ఫోటోలు మీ డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి కత్తిరించినవి. ఆసుపత్రిలో ఒక ఉదయం వాటి స్థానంలో కొత్తవి రావచ్చు. స్టాక్ ముఖాలు పెట్టం. గుర్తించగల పిల్లల ఫోటోలు సైట్‌లో పెట్టం."
+                : "The doctor photographs are cropped from your department posters. A morning at the hospital can replace them. We will not use stock faces, and we will not put photographs of identifiable children on the site."}
+            </p>
+            <p>
+              {te
+                ? "తల్లిదండ్రుల పేజీలు పోస్టర్, ప్రారంభం, సమావేశం అని మాట్లాడవు. పొడవైన పరిచయాలు వైద్యుల మాటల్లోనే, ప్రారంభానికి ముందు రావాలి. న్యూరాలజీ పోస్టర్‌లోని పొడవైన వ్యాధుల జాబితా సైట్‌లో లేదు. ఒక డైరెక్టరీలో బ్లడ్ బ్యాంక్ ఉంది. అది ఈ భవనంలోనే ఉందా అనేది ఇంకా తెరిచి ఉంది. 2011 లేక 2012, పిన్, శ్రీక స్పెల్లింగ్, థలసీమియా కన్సల్టేషన్ ఈ గదిలోని ప్రశ్నల్లో ఉన్నాయి."
+                : "The parent pages do not talk about posters, launch, or this meeting. Longer biographies should come from the doctors, in their own words, before launch. The neurology poster’s long condition list is not on the site. A public directory lists a blood bank, and whether that counter is in this building is still open. The year 2011 or 2012, the PIN, the SRIKA spelling, and the thalassemia consultation are in the questions for this room."}
+            </p>
+          </div>
         </section>
 
         <section id="kept">

@@ -43,8 +43,8 @@ export function VisitView() {
           <p className="mt-4 text-lg leading-relaxed">{ui.addressShort[lang]}</p>
           <p className="mt-3 text-sm text-muted-foreground">
             {lang === "te"
-              ? "పిన్ కోడ్ బహిరంగ లిస్టుల్లో 507001. మరో లిస్టు 507111 అంటుంది. గేటు మీద ఉన్నది వాడతాం."
-              : "Public listings use PIN 507001. Another says 507111. We will print the one on the gate."}
+              ? "మ్యాప్ లేక పాత లిస్టు మిమ్మల్ని బాబురావు పెట్రోల్ బంక్ పక్కకు పంపితే అది ముందు చిరునామా. చర్చి వరకు వెళ్లండి."
+              : "If a map or an old listing sends you beside Babu Rao petrol bunk, that is the previous address. Keep going to the church."}
           </p>
           <a
             href={hospital.maps}
@@ -56,8 +56,8 @@ export function VisitView() {
           </a>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             {lang === "te"
-              ? "మ్యాప్ పిన్ పెట్టలేదు. పాత అక్షాంశాలు ఇంకా ముందు చిరునామాను చూపించవచ్చు. కొత్త గేటు దగ్గర నిలబడి పిన్ వేసిన తర్వాతే మ్యాప్ వస్తుంది."
-              : "There is no map pin on this concept. Older coordinates may still point at the previous address. The map arrives after someone stands at the new gate and drops a pin."}
+              ? "దారి ఆసుపత్రి పేరుతో వెతుకుతుంది. పిన్ తప్పుగా కనిపిస్తే పెట్రోల్ బంక్ కాదు, చర్చిని గుర్తుగా పెట్టుకోండి."
+              : "Directions search for the hospital by name. If the pin looks wrong, use the church as the landmark, not the petrol bunk."}
           </p>
         </section>
       </div>
@@ -68,8 +68,8 @@ export function VisitView() {
             te: "కాల్ చేయండి, లేదా సందర్శన అడగండి. పిల్లవాడు ఆగలేకపోతే కాల్‌బ్యాక్ కోసం ఆగకండి.",
           },
           {
-            en: "OPD is Monday to Saturday, 10:00 am to 7:30 pm, as the hospital site prints it.",
-            te: "ఓపీడీ సోమవారం నుండి శనివారం, ఉదయం 10:00 నుండి సాయంత్రం 7:30, ఆసుపత్రి సైట్ ముద్రించినట్లు.",
+            en: "OPD is Monday to Saturday, 10:00 am to 7:30 pm.",
+            te: "ఓపీడీ సోమవారం నుండి శనివారం, ఉదయం 10:00 నుండి సాయంత్రం 7:30.",
           },
           {
             en: "Bring the vaccine card if you have one, and know the child’s age.",

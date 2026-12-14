@@ -45,12 +45,8 @@ export const ui = {
     te: "పాత అభయ భవనం, ఆర్‌సీఎం చర్చి ఎదురు, వైరా రోడ్, ఖమ్మం",
   },
   published: {
-    en: "Figures the hospital already publishes.",
-    te: "ఆసుపత్రి ఇప్పటికే ప్రచురించిన సంఖ్యలు.",
-  },
-  portraits: {
-    en: "These photographs are cropped from the hospital’s own department posters. A morning at the hospital can replace them. We will not use stock faces.",
-    te: "ఈ ఫోటోలు ఆసుపత్రి డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి కత్తిరించినవి. ఆసుపత్రిలో ఒక ఉదయం వాటి స్థానంలో కొత్తవి రావచ్చు. స్టాక్ ముఖాలు పెట్టం.",
+    en: "The hospital’s own figures.",
+    te: "ఆసుపత్రి సొంత లెక్కలు.",
   },
 }
 
@@ -77,8 +73,8 @@ export const home = {
     te: "ఓపీడీ మూసి ఉంది. క్యాజువాలిటీ తెరిచి ఉంది. కాల్ చేసి రండి.",
   },
   opdWaiting: {
-    en: "Casualty never closes. OPD hours show as soon as this page knows the time in Khammam.",
-    te: "క్యాజువాలిటీ ఎప్పుడూ మూసుకోదు. ఖమ్మం సమయం తెలిసిన వెంటనే ఓపీడీ గంటలు కనిపిస్తాయి.",
+    en: "Casualty never closes. OPD is Monday to Saturday, 10:00 am to 7:30 pm.",
+    te: "క్యాజువాలిటీ ఎప్పుడూ మూసుకోదు. ఓపీడీ సోమవారం–శనివారం, ఉదయం 10:00–సాయంత్రం 7:30.",
   },
   tonight: { en: "Tonight on Wyra Road", te: "ఈ రాత్రి వైరా రోడ్డులో" },
   ist: { en: "IST", te: "ఐఎస్టీ" },
@@ -112,7 +108,7 @@ export const home = {
   },
   communityTitle: { en: "The work outside the ward", te: "వార్డు బయట పని" },
   communityLede: {
-    en: "YUVAM, SRIKA, and regular blood donation. The hospital treats this as part of the job, not a footer.",
+    en: "YUVAM, SRIKA, and regular blood donation. The hospital treats this as part of the work.",
     te: "యువం, శ్రీక, నిత్యం రక్తదానం. ఆసుపత్రి దీన్ని పనిలో భాగంగా చూస్తుంది.",
   },
   communityLink: { en: "See the community work", te: "సామాజిక పని చూడండి" },
@@ -153,8 +149,8 @@ export const services: Service[] = [
       te: "నవజాత శిశు సంరక్షణ. శిశువు ఆగలేని పని కూడా.",
     },
     body: {
-      en: "Dr Bhaskar Reddy, MD (Paed), FNNF, is the neonatologist named on the hospital’s pediatrics poster. Dr Pradeep Kumar Kurapati is listed as a neonatologist as well. A newborn who will not feed, is breathing hard, or turns yellow on the first day should come to casualty.",
-      te: "ఆసుపత్రి పిల్లల పోస్టర్‌లో నవజాత శిశు వైద్యులుగా డా. భాస్కర్ రెడ్డి, ఎండీ (పీడ్), ఎఫ్‌ఎన్‌ఎన్‌ఎఫ్ పేరు ఉంది. డా. ప్రదీప్ కుమార్ కురపాటి కూడా నవజాత శిశు వైద్యులుగా ఉన్నారు. పాలు తాగని, శ్వాస కష్టంగా ఉన్న, లేక మొదటి రోజే పసుపు రంగు వచ్చిన శిశువును క్యాజువాలిటీకి తీసుకురండి.",
+      en: "Dr Bhaskar Reddy, MD (Paed), FNNF, looks after newborns, and so does Dr Pradeep Kumar Kurapati. A newborn who will not feed, is breathing hard, or turns yellow on the first day should come to casualty.",
+      te: "నవజాత శిశువులను డా. భాస్కర్ రెడ్డి, ఎండీ (పీడ్), ఎఫ్‌ఎన్‌ఎన్‌ఎఫ్ చూస్తారు. డా. ప్రదీప్ కుమార్ కురపాటి కూడా చూస్తారు. పాలు తాగని, శ్వాస కష్టంగా ఉన్న, లేక మొదటి రోజే పసుపు రంగు వచ్చిన శిశువును క్యాజువాలిటీకి తీసుకురండి.",
     },
   },
   {
@@ -165,16 +161,16 @@ export const services: Service[] = [
       te: "ఎన్‌ఐసీయూ, పీఐసీయూ, రాత్రంతా తెరిచి ఉండే క్యాజువాలిటీ.",
     },
     body: {
-      en: "The Hans India describes the hospital’s NICU and PICU as part of how the children’s hospital grew. Casualty is published as open 24 hours. If a child cannot wait for OPD, this is the door, not the appointment form.",
-      te: "పిల్లల ఆసుపత్రి ఎలా పెరిగిందో చెబుతూ ది హన్స్ ఇండియా ఎన్‌ఐసీయూ, పీఐసీయూ గురించి రాసింది. క్యాజువాలిటీ 24 గంటలు తెరిచి ఉంటుందని ఆసుపత్రి చెబుతోంది. ఓపీడీ వరకు ఆగలేని పిల్లవాడికి ఇదే తలుపు. అపాయింట్‌మెంట్ ఫారం కాదు.",
+      en: "The hospital has a NICU and a PICU. Casualty is open 24 hours. If a child cannot wait for OPD, this is the door, not the appointment form.",
+      te: "ఆసుపత్రిలో ఎన్‌ఐసీయూ, పీఐసీయూ ఉన్నాయి. క్యాజువాలిటీ 24 గంటలు తెరిచి ఉంటుంది. ఓపీడీ వరకు ఆగలేని పిల్లవాడికి ఇదే తలుపు. అపాయింట్‌మెంట్ ఫారం కాదు.",
     },
   },
   {
     id: "vaccines",
     title: { en: "Vaccination", te: "టీకాలు" },
     summary: {
-      en: "The public listing is a children’s hospital and a vaccination centre. Bring the card.",
-      te: "బయటి లిస్టుల్లో ఇది పిల్లల ఆసుపత్రి, టీకాల కేంద్రం. కార్డు తీసుకురండి.",
+      en: "Bring the vaccine card. This hospital gives the childhood vaccines.",
+      te: "టీకా కార్డు తీసుకురండి. ఈ ఆసుపత్రిలో పిల్లల టీకాలు ఇస్తారు.",
     },
     body: {
       en: "India’s immunisation schedule is the backbone. The pediatrician confirms what is due, including any dose added for this district, and missed doses can be caught up. The parent guide on this site walks through the usual ages without pretending to replace the card.",
@@ -189,8 +185,8 @@ export const services: Service[] = [
       te: "పెద్దల జబ్బులు, దీర్ఘకాల వ్యాధులు, అదే క్యాంపస్‌లో ఎమర్జెన్సీ.",
     },
     body: {
-      en: "Dr Sadhan Siddarth, MD (Gen. Med), is listed for general medicine and emergency. Call the desk and ask who is on the floor that day.",
-      te: "జనరల్ మెడిసిన్ మరియు ఎమర్జెన్సీకి డా. సాధన్ సిద్ధార్థ్, ఎండీ (జనరల్ మెడిసిన్). ఆ రోజు ఎవరు ఉంటారో డెస్క్‌ను అడగండి.",
+      en: "Dr Sadhan Siddarth, MD (Gen. Med), sees adults for general medicine and for emergency. Call the desk and ask who is on the floor that day.",
+      te: "పెద్దల జనరల్ మెడిసిన్ మరియు ఎమర్జెన్సీని డా. సాధన్ సిద్ధార్థ్, ఎండీ (జనరల్ మెడిసిన్) చూస్తారు. ఆ రోజు ఎవరు ఉంటారో డెస్క్‌ను అడగండి.",
     },
   },
   {
@@ -201,8 +197,8 @@ export const services: Service[] = [
       te: "తక్కువ కోతతో శస్త్రచికిత్స, జనరల్ సర్జరీ.",
     },
     body: {
-      en: "Dr N. Anil Kumar, MS (Gen. Surgery), is listed for laparoscopic and general surgery. Families coming for an operation should call and ask which surgeon is operating. This page does not invent a theatre list.",
-      te: "లాపరోస్కోపిక్, జనరల్ సర్జరీకి డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ). ఆపరేషన్ కోసం వచ్చే కుటుంబాలు ఆ రోజు ఏ సర్జన్ ఉంటారో కాల్ చేసి అడగాలి. ఈ పేజీ థియేటర్ లిస్టు కల్పించదు.",
+      en: "Dr N. Anil Kumar, MS (Gen. Surgery), does laparoscopic and general surgery. If you are coming for an operation, call and ask which surgeon is operating that day.",
+      te: "లాపరోస్కోపిక్, జనరల్ సర్జరీని డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ) చేస్తారు. ఆపరేషన్ కోసం వస్తే ఆ రోజు ఏ సర్జన్ ఉంటారో కాల్ చేసి అడగండి.",
     },
   },
   {
@@ -213,8 +209,8 @@ export const services: Service[] = [
       te: "శిశువులు, పిల్లలు, యుక్తవయస్కుల ఆపరేషన్లు.",
     },
     body: {
-      en: "Dr Ravindar, MS, MCh, is the pediatric surgeon on the hospital’s surgery poster. His full name is not printed there. Parents booking a child’s operation should confirm the surgeon with the desk.",
-      te: "ఆసుపత్రి సర్జరీ పోస్టర్‌లో పిల్లల శస్త్రచికిత్స నిపుణులుగా డా. రవీందర్, ఎంఎస్, ఎంసీహెచ్. పూర్తి పేరు అక్కడ లేదు. పిల్లల ఆపరేషన్ బుక్ చేసే తల్లిదండ్రులు సర్జన్‌ను డెస్క్‌తో ధృవీకరించుకోవాలి.",
+      en: "Dr Ravindar, MS, MCh, operates on infants, children, and adolescents. When you book a child’s operation, confirm the surgeon with the desk.",
+      te: "శిశువులు, పిల్లలు, యుక్తవయస్కుల ఆపరేషన్లు డా. రవీందర్, ఎంఎస్, ఎంసీహెచ్ చేస్తారు. పిల్లల ఆపరేషన్ బుక్ చేసేటప్పుడు సర్జన్‌ను డెస్క్‌తో ధృవీకరించుకోండి.",
     },
   },
   {
@@ -225,8 +221,8 @@ export const services: Service[] = [
       te: "హార్మోన్లు, మధుమేహం, ఎండోక్రైన్ సమస్యలు.",
     },
     body: {
-      en: "Dr Muzeeb Afzal, MD, DM (Endo), is the endocrinologist named on the hospital’s poster.",
-      te: "ఆసుపత్రి పోస్టర్‌లో ఎండోక్రైనాలజిస్ట్‌గా డా. ముజీబ్ అఫ్జల్, ఎండీ, డీఎం (ఎండో).",
+      en: "Dr Muzeeb Afzal, MD, DM (Endo), sees people for hormones, diabetes, and other endocrine problems. Call the desk to ask when he is in.",
+      te: "హార్మోన్లు, మధుమేహం, ఇతర ఎండోక్రైన్ సమస్యలను డా. ముజీబ్ అఫ్జల్, ఎండీ, డీఎం (ఎండో) చూస్తారు. ఆయన ఎప్పుడు ఉంటారో డెస్క్‌ను అడగండి.",
     },
   },
   {
@@ -237,8 +233,8 @@ export const services: Service[] = [
       te: "అదే క్యాంపస్‌లో కన్సల్టెంట్ న్యూరోఫిజీషియన్.",
     },
     body: {
-      en: "Dr Katragadda Prasanthi, MD (Gen. Med), DM Neurology, is the consultant neurophysician. She is a gold medalist from Coimbatore Government Medical College. Her poster names movement disorders, and Botox and nerve blocks, as the work she specialises in. That poster’s longer condition list is not a guide for diagnosing at home.",
-      te: "కన్సల్టెంట్ న్యూరోఫిజీషియన్ డా. కత్రగడ్డ ప్రశాంతి, ఎండీ (జనరల్ మెడిసిన్), డీఎం న్యూరాలజీ. కోయంబత్తూరు ప్రభుత్వ వైద్య కళాశాల గోల్డ్ మెడలిస్ట్. ఆమె పోస్టర్ మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్ మరియు నరాల బ్లాక్స్‌ను ఆమె ప్రత్యేకతగా చెబుతుంది. ఆ పోస్టర్‌లోని పొడవైన వ్యాధుల జాబితా ఇంట్లో రోగం నిర్ధారించుకోవడానికి కాదు.",
+      en: "Dr Katragadda Prasanthi, MD (Gen. Med), DM Neurology, is the consultant neurophysician. She is a gold medalist from Coimbatore Government Medical College, and she specialises in movement disorders, and in Botox and nerve blocks. A new symptom is not something to name at home. Call the desk, or come to casualty if it cannot wait.",
+      te: "కన్సల్టెంట్ న్యూరోఫిజీషియన్ డా. కత్రగడ్డ ప్రశాంతి, ఎండీ (జనరల్ మెడిసిన్), డీఎం న్యూరాలజీ. కోయంబత్తూరు ప్రభుత్వ వైద్య కళాశాల గోల్డ్ మెడలిస్ట్. మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్, నరాల బ్లాక్స్ ఆమె ప్రత్యేకత. కొత్త లక్షణానికి ఇంట్లో పేరు పెట్టకండి. డెస్క్‌కు కాల్ చేయండి. ఆగలేకపోతే క్యాజువాలిటీకి రండి.",
     },
   },
   {
@@ -249,8 +245,8 @@ export const services: Service[] = [
       te: "డయాగ్నస్టిక్ ల్యాబ్, రాత్రంతా తెరిచి ఉంటుందని ఆసుపత్రి చెప్పే ఫార్మసీ.",
     },
     body: {
-      en: "Families who write about the hospital often mention the pharmacy and the lab in the same breath as the doctor. Blood donation sits beside this work. A public directory also lists a blood bank. Whether that counter is inside this building is one of the questions for the meeting.",
-      te: "ఆసుపత్రి గురించి రాసే కుటుంబాలు వైద్యుడితో పాటు ఫార్మసీ, ల్యాబ్‌ను కూడా చెబుతాయి. రక్తదానం ఈ పని పక్కనే ఉంటుంది. ఒక డైరెక్టరీలో బ్లడ్ బ్యాంక్ కూడా ఉంది. అది ఈ భవనంలోనే ఉందా అనేది సమావేశంలో అడగాల్సిన ప్రశ్న.",
+      en: "Families who come here often use the pharmacy and the lab on the same visit as the doctor. The pharmacy is open all night. If you need blood, call the desk.",
+      te: "ఇక్కడికి వచ్చే కుటుంబాలు వైద్యుడితో పాటు ఫార్మసీ, ల్యాబ్‌ను కూడా వాడతాయి. ఫార్మసీ రాత్రంతా తెరిచి ఉంటుంది. రక్తం కావాలంటే డెస్క్‌కు కాల్ చేయండి.",
     },
   },
 ]
@@ -287,14 +283,14 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "He grew up in Khammam. His MBBS is from Rajiv Gandhi University of Health Sciences, 2007. His MD in Paediatrics is from Sri Devaraj Urs Medical College, Kolar, 2010. A hospital poster also prints LLB and MA (Lit) beside his name. Medical registration 72929.",
-        "He taught at Mamata Medical College in Khammam, then left teaching to open Kurapati Children’s Hospital. The hospital’s own site says since 2012. The Hans India, writing in 2026, dates the children’s hospital to 2011. Both can be true of a first year and a public founding. The year on the door should be the one he wants printed.",
+        "He grew up in Khammam. His MBBS is from Rajiv Gandhi University of Health Sciences, 2007. His MD in Paediatrics is from Sri Devaraj Urs Medical College, Kolar, 2010. He also holds an LLB and an MA (Lit). Medical registration 72929.",
+        "He taught at Mamata Medical College in Khammam, then left teaching to open Kurapati Children’s Hospital in 2012.",
         "A child lost to thalassemia during his training set a second line of work: blood donation, and attention for children who need transfusion again and again. He presides over YUVAM and leads SRIKA, a society for the education of girls from families with little money. He is a member of the District Legal Services Authority, Khammam, and of the legal committee of IMA Telangana.",
         "In February 2026, Agriculture Minister Tummala Nageswara Rao inaugurated the multispeciality campus at the old Abhaya building. In July 2026 the Indian Medical Association gave him the Ketan Desai Young Leader Award for the pediatric work and the community work around it.",
       ],
       te: [
-        "ఆయన ఖమ్మంలో పెరిగారు. ఎంబీబీఎస్ రాజీవ్ గాంధీ యూనివర్సిటీ ఆఫ్ హెల్త్ సైన్సెస్, 2007. పీడియాట్రిక్స్‌లో ఎండీ శ్రీ దేవరాజ్ అర్స్ మెడికల్ కాలేజీ, కోలార్, 2010. ఆసుపత్రి పోస్టర్ ఆయన పేరు పక్కన ఎల్‌ఎల్‌బీ, ఎంఏ (లిట్) కూడా ముద్రించింది. వైద్య నమోదు 72929.",
-        "ఖమ్మం మమత మెడికల్ కాలేజీలో బోధించి, బోధన వదిలి కురపాటి చిల్డ్రన్స్ హాస్పిటల్ తెరిచారు. ఆసుపత్రి సైట్ 2012 నుండి అంటుంది. 2026లో ది హన్స్ ఇండియా 2011 అంటుంది. మొదటి సంవత్సరం, బయట చెప్పుకున్న సంవత్సరం రెండూ కావచ్చు. తలుపు మీద ఏ సంవత్సరం ఉండాలో ఆయనే చెప్పాలి.",
+        "ఆయన ఖమ్మంలో పెరిగారు. ఎంబీబీఎస్ రాజీవ్ గాంధీ యూనివర్సిటీ ఆఫ్ హెల్త్ సైన్సెస్, 2007. పీడియాట్రిక్స్‌లో ఎండీ శ్రీ దేవరాజ్ అర్స్ మెడికల్ కాలేజీ, కోలార్, 2010. ఎల్‌ఎల్‌బీ, ఎంఏ (లిట్) కూడా ఉన్నాయి. వైద్య నమోదు 72929.",
+        "ఖమ్మం మమత మెడికల్ కాలేజీలో బోధించి, బోధన వదిలి 2012లో కురపాటి చిల్డ్రన్స్ హాస్పిటల్ తెరిచారు.",
         "చదువులో థలసీమియాతో ఒక పిల్లవాడిని కోల్పోవడం రెండో పనికి దారి తీసింది. రక్తదానం, మళ్లీ మళ్లీ రక్తం అవసరమైన పిల్లల జాగ్రత్త. ఆయన యువం అధ్యక్షులు. తక్కువ ఆర్థిక పరిస్థితి ఉన్న అమ్మాయిల చదువు కోసం శ్రీకను నడుపుతారు. ఖమ్మం జిల్లా లీగల్ సర్వీసెస్ అథారిటీ సభ్యులు, ఐఎంఏ తెలంగాణ లీగల్ కమిటీ సభ్యులు.",
         "ఫిబ్రవరి 2026లో వ్యవసాయ శాఖ మంత్రి తుమ్మల నాగేశ్వరరావు పాత అభయ భవనంలో మల్టీస్పెషాలిటీ క్యాంపస్‌ను ప్రారంభించారు. జూలై 2026లో ఇండియన్ మెడికల్ అసోసియేషన్ పిల్లల వైద్యానికి, దాని చుట్టూ ఉన్న సామాజిక పనికి కేతన్ దేశాయ్ యంగ్ లీడర్ అవార్డు ఇచ్చింది.",
       ],
@@ -315,10 +311,10 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s pediatrics poster lists Dr V. Brahma Kumar, MD (Paed), as a pediatrician. This page stops there. A longer biography should come from him, in his own words, before launch.",
+        "Dr V. Brahma Kumar, MD (Paed), is a pediatrician at this hospital. Call the desk to ask whether he is in OPD that day.",
       ],
       te: [
-        "ఆసుపత్రి పిల్లల పోస్టర్ డా. వి. బ్రహ్మ కుమార్, ఎండీ (పీడ్)ను పిల్లల వైద్యులుగా చూపిస్తుంది. ఈ పేజీ అక్కడితో ఆగుతుంది. పెద్ద పరిచయం ఆయన మాటల్లోనే, ప్రారంభానికి ముందు రావాలి.",
+        "డా. వి. బ్రహ్మ కుమార్, ఎండీ (పీడ్), ఈ ఆసుపత్రిలో పిల్లల వైద్యులు. ఆ రోజు ఓపీడీలో ఉన్నారా అని డెస్క్‌ను అడగండి.",
       ],
     },
   },
@@ -337,10 +333,10 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s pediatrics poster lists Dr Bhaskar Reddy as a neonatologist, MD (Paed), FNNF. A longer biography should come from him before launch.",
+        "Dr Bhaskar Reddy, MD (Paed), FNNF, is the neonatologist. Bring a newborn who will not feed, is breathing hard, or turns yellow on the first day straight to casualty.",
       ],
       te: [
-        "ఆసుపత్రి పిల్లల పోస్టర్ డా. భాస్కర్ రెడ్డిని నవజాత శిశు వైద్యులుగా, ఎండీ (పీడ్), ఎఫ్‌ఎన్‌ఎన్‌ఎఫ్‌గా చూపిస్తుంది. పెద్ద పరిచయం ఆయన నుంచి, ప్రారంభానికి ముందు రావాలి.",
+        "డా. భాస్కర్ రెడ్డి, ఎండీ (పీడ్), ఎఫ్‌ఎన్‌ఎన్‌ఎఫ్, నవజాత శిశు వైద్యులు. పాలు తాగని, శ్వాస కష్టంగా ఉన్న, లేక మొదటి రోజే పసుపు రంగు వచ్చిన శిశువును నేరుగా క్యాజువాలిటీకి తీసుకురండి.",
       ],
     },
   },
@@ -359,10 +355,10 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s surgery poster lists Dr N. Anil Kumar, MS (Gen. Surgery), for general and laparoscopic surgery. Families coming for an operation should call the desk and ask which surgeon is operating that day. This page does not invent a theatre list.",
+        "Dr N. Anil Kumar, MS (Gen. Surgery), does general and laparoscopic surgery. Call the desk and ask which surgeon is operating on the day you are coming.",
       ],
       te: [
-        "ఆసుపత్రి సర్జరీ పోస్టర్ డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ)ను జనరల్ మరియు లాపరోస్కోపిక్ సర్జరీకి చూపిస్తుంది. ఆపరేషన్ కోసం వచ్చే కుటుంబాలు డెస్క్‌కు కాల్ చేసి ఆ రోజు ఏ సర్జన్ ఉంటారో అడగాలి. ఈ పేజీ థియేటర్ లిస్టు కల్పించదు.",
+        "డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ), జనరల్ మరియు లాపరోస్కోపిక్ సర్జరీ చేస్తారు. మీరు వచ్చే రోజు ఏ సర్జన్ ఆపరేట్ చేస్తారో డెస్క్‌కు కాల్ చేసి అడగండి.",
       ],
     },
   },
@@ -381,10 +377,10 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s poster lists Dr Sadhan Siddarth, MD (Gen. Med), for general medicine and emergency. A longer biography should come from him before launch.",
+        "Dr Sadhan Siddarth, MD (Gen. Med), sees adults for general medicine and for emergency. Call the desk and ask who is on the floor that day.",
       ],
       te: [
-        "ఆసుపత్రి పోస్టర్ డా. సాధన్ సిద్ధార్థ్, ఎండీ (జనరల్ మెడిసిన్)ను జనరల్ మెడిసిన్ మరియు ఎమర్జెన్సీకి చూపిస్తుంది. పెద్ద పరిచయం ఆయన నుంచి, ప్రారంభానికి ముందు రావాలి.",
+        "డా. సాధన్ సిద్ధార్థ్, ఎండీ (జనరల్ మెడిసిన్), పెద్దల జనరల్ మెడిసిన్ మరియు ఎమర్జెన్సీ చూస్తారు. ఆ రోజు ఎవరు ఉంటారో డెస్క్‌ను అడగండి.",
       ],
     },
   },
@@ -403,10 +399,10 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s endocrinology poster lists Dr Muzeeb Afzal, MD, DM (Endo). A longer biography should come from him before launch.",
+        "Dr Muzeeb Afzal, MD, DM (Endo), sees people for diabetes, hormones, and other endocrine problems. Call the desk to ask which day he is in.",
       ],
       te: [
-        "ఆసుపత్రి ఎండోక్రైనాలజీ పోస్టర్ డా. ముజీబ్ అఫ్జల్, ఎండీ, డీఎం (ఎండో)ను చూపిస్తుంది. పెద్ద పరిచయం ఆయన నుంచి, ప్రారంభానికి ముందు రావాలి.",
+        "డా. ముజీబ్ అఫ్జల్, ఎండీ, డీఎం (ఎండో), మధుమేహం, హార్మోన్లు, ఇతర ఎండోక్రైన్ సమస్యలు చూస్తారు. ఏ రోజు ఉంటారో డెస్క్‌ను అడగండి.",
       ],
     },
   },
@@ -425,10 +421,10 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s surgery poster lists Dr Ravindar, MS, MCh, as the pediatric surgeon. His full name is not printed on that poster. Parents booking a child’s operation should confirm the surgeon with the desk.",
+        "Dr Ravindar, MS, MCh, is the pediatric surgeon for infants, children, and adolescents. When you book an operation, confirm with the desk who will operate.",
       ],
       te: [
-        "ఆసుపత్రి సర్జరీ పోస్టర్ డా. రవీందర్, ఎంఎస్, ఎంసీహెచ్‌ను పిల్లల శస్త్రచికిత్స నిపుణులుగా చూపిస్తుంది. పూర్తి పేరు ఆ పోస్టర్‌లో లేదు. పిల్లల ఆపరేషన్ బుక్ చేసే తల్లిదండ్రులు సర్జన్‌ను డెస్క్‌తో ధృవీకరించుకోవాలి.",
+        "డా. రవీందర్, ఎంఎస్, ఎంసీహెచ్, శిశువులు, పిల్లలు, యుక్తవయస్కుల శస్త్రచికిత్స నిపుణులు. ఆపరేషన్ బుక్ చేసేటప్పుడు ఎవరు చేస్తారో డెస్క్‌తో ధృవీకరించుకోండి.",
       ],
     },
   },
@@ -447,12 +443,12 @@ export const doctors: Doctor[] = [
     },
     paragraphs: {
       en: [
-        "The hospital’s neurology poster lists Dr Katragadda Prasanthi, MD (General Medicine), DM Neurology, as consultant neurophysician. She is a gold medalist from Coimbatore Government Medical College. The poster names movement disorders, and Botox and nerve blocks, as her specialist work.",
-        "The same poster prints a long list of conditions. This page does not repeat that list. It is not a way to decide, at home, what a symptom is.",
+        "Dr Katragadda Prasanthi, MD (General Medicine), DM Neurology, is the consultant neurophysician. She is a gold medalist from Coimbatore Government Medical College. She specialises in movement disorders, and in Botox and nerve blocks.",
+        "If a symptom is new or frightening, call the desk or come to casualty. Do not try to name it at home.",
       ],
       te: [
-        "ఆసుపత్రి న్యూరాలజీ పోస్టర్ డా. కత్రగడ్డ ప్రశాంతి, ఎండీ (జనరల్ మెడిసిన్), డీఎం న్యూరాలజీని కన్సల్టెంట్ న్యూరోఫిజీషియన్‌గా చూపిస్తుంది. కోయంబత్తూరు ప్రభుత్వ వైద్య కళాశాల గోల్డ్ మెడలిస్ట్. పోస్టర్ మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్ మరియు నరాల బ్లాక్స్‌ను ఆమె ప్రత్యేకతగా చెబుతుంది.",
-        "అదే పోస్టర్‌లో వ్యాధుల పొడవైన జాబితా ఉంది. ఈ పేజీ దాన్ని మళ్లీ రాయదు. ఇంట్లో లక్షణం ఏమిటో నిర్ణయించుకోవడానికి అది కాదు.",
+        "డా. కత్రగడ్డ ప్రశాంతి, ఎండీ (జనరల్ మెడిసిన్), డీఎం న్యూరాలజీ, కన్సల్టెంట్ న్యూరోఫిజీషియన్. కోయంబత్తూరు ప్రభుత్వ వైద్య కళాశాల గోల్డ్ మెడలిస్ట్. మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్, నరాల బ్లాక్స్ ఆమె ప్రత్యేకత.",
+        "లక్షణం కొత్తగా లేక భయంగా ఉంటే డెస్క్‌కు కాల్ చేయండి, లేదా క్యాజువాలిటీకి రండి. ఇంట్లో దానికి పేరు పెట్టకండి.",
       ],
     },
   },
@@ -465,7 +461,7 @@ export const awards: { name: string; note: Copy }[] = [
   },
   {
     name: "Telangana Vaidya Ratna",
-    note: { en: "Named by The Hans India among his honours", te: "ఆయన సన్మానాల్లో ది హన్స్ ఇండియా పేర్కొంది" },
+    note: { en: "A public honour", te: "బహిరంగ సన్మానం" },
   },
   {
     name: "Balabandhu Award",

@@ -129,8 +129,8 @@ export function AppointmentView() {
         kicker={{ en: "OPD", te: "ఓపీడీ" }}
         title={{ en: "Ask for a visit. Do not pay on this page.", te: "సందర్శన అడగండి. ఈ పేజీలో డబ్బు చెల్లించకండి." }}
         lede={{
-          en: "This is for a planned OPD visit. If your child is struggling now, call casualty. This concept does not charge, and it does not send the request until you choose WhatsApp on the next screen.",
-          te: "ఇది ముందుగా ప్లాన్ చేసిన ఓపీడీ సందర్శన కోసం. పిల్లవాడు ఇప్పుడు ఇబ్బంది పడుతుంటే క్యాజువాలిటీకి కాల్ చేయండి. ఈ నమూనా డబ్బు తీసుకోదు. తర్వాతి తెరలో మీరు వాట్సాప్ ఎంచుకునే వరకు అభ్యర్థన పంపదు.",
+          en: "This is for a planned OPD visit. If your child is struggling now, call casualty. There is no fee, and nothing is sent until you choose WhatsApp on the next screen.",
+          te: "ఇది ముందుగా ప్లాన్ చేసిన ఓపీడీ సందర్శన కోసం. పిల్లవాడు ఇప్పుడు ఇబ్బంది పడుతుంటే క్యాజువాలిటీకి కాల్ చేయండి. ఫీజు లేదు. తర్వాతి తెరలో మీరు వాట్సాప్ ఎంచుకునే వరకు అభ్యర్థన పంపదు.",
         }}
       />
       <form onSubmit={onSubmit} className="mx-auto mt-8 grid max-w-xl gap-5 px-5" noValidate>

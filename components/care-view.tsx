@@ -15,8 +15,8 @@ export function CareView() {
           te: "ముందు పిల్లలు. చుట్టూ విశాలమైన ఆసుపత్రి.",
         }}
         lede={{
-          en: "These are the wings the hospital publishes. Nothing here is a promise about a machine we have not seen.",
-          te: "ఆసుపత్రి ప్రచురించే విభాగాలు ఇవి. మేము చూడని యంత్రం గురించి ఇక్కడ హామీ లేదు.",
+          en: "Pediatrics and neonatology are why most families come. The same building also looks after adults: medicine, surgery, hormones, the nervous system, and critical care that stays open.",
+          te: "కుటుంబాలు ఇక్కడికి పిల్లల వైద్యం, నవజాత శిశు సంరక్షణ కోసమే వస్తాయి. అదే భవనం పెద్దలను కూడా చూస్తుంది. మెడిసిన్, శస్త్రచికిత్స, హార్మోన్లు, నాడీ వ్యవస్థ, రాత్రంతా తెరిచి ఉండే క్రిటికల్ కేర్.",
         }}
       />
       <div className="mx-auto max-w-6xl space-y-6 px-5 pt-8">
