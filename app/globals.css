@@ -59,7 +59,8 @@
   --cream: #f7f2fc;
   --ink: #2a1248;
   --leaf: #4a1a96;
-  --clay: #cc68a4;
+  /* Deeper than the logo pink so small labels clear the pale page. */
+  --clay: #9a3d78;
   --blush: #f8e6f4;
   --font-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-display-family: var(--font-nunito), var(--font-outfit), sans-serif;

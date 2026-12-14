@@ -18,6 +18,35 @@ import { hospital, nav, phones, ui } from "@/lib/content"
 import { useLang } from "@/lib/language"
 import { cn } from "@/lib/utils"
 
+function MobileNav({ onNavigate }: { onNavigate: () => void }) {
+  const pathname = usePathname()
+  const { lang } = useLang()
+  const t = (copy: { en: string; te: string }) => copy[lang]
+  const itemClass =
+    "rounded-xl px-3 py-3 text-lg hover:bg-blush focus-visible:bg-blush focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  return (
+    <nav className="flex flex-col gap-1 px-4">
+      {nav.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          onClick={onNavigate}
+          className={cn(itemClass, pathname === item.href && "bg-blush font-semibold")}
+          aria-current={pathname === item.href ? "page" : undefined}
+        >
+          {t(item.label)}
+        </Link>
+      ))}
+      <Link href="/appointment" onClick={onNavigate} className={itemClass}>
+        {t(ui.book)}
+      </Link>
+      <Link href="/proposal" onClick={onNavigate} className={itemClass}>
+        {t(ui.walkthrough)}
+      </Link>
+    </nav>
+  )
+}
+
 function DesktopNav() {
   const pathname = usePathname()
   const { lang } = useLang()
@@ -29,8 +58,8 @@ function DesktopNav() {
           key={item.href}
           href={item.href}
           className={cn(
-            "text-sm text-foreground/80 hover:text-foreground",
-            pathname === item.href && "text-foreground underline decoration-clay decoration-2 underline-offset-8",
+            "rounded-md px-1 py-1 text-sm text-foreground/80 hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+            pathname === item.href && "font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-8",
           )}
         >
           {t(item.label)}
@@ -62,14 +91,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </div>
-        <header className="border-b border-border/80 bg-cream/90 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5">
+        <header className="border-b border-border/80 bg-cream/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-5 sm:py-3">
             <Link
               href="/"
               aria-label="Kurapati Children's and Multispeciality Hospital"
-              className="min-w-0 shrink"
+              className="min-w-0 rounded-md focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              <Logo className="h-11 w-auto sm:h-14" />
+              <Logo />
             </Link>
             <Suspense fallback={<span className="ml-auto hidden lg:block" />}>
               <DesktopNav />
@@ -95,32 +124,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     <SheetTitle className="font-heading text-2xl">Kurapati</SheetTitle>
                     <SheetDescription>{t(ui.addressShort)}</SheetDescription>
                   </SheetHeader>
-                  <nav className="flex flex-col gap-1 px-4">
-                    {nav.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="rounded-xl px-3 py-3 text-lg hover:bg-blush"
-                      >
-                        {t(item.label)}
-                      </Link>
-                    ))}
-                    <Link
-                      href="/appointment"
-                      onClick={() => setOpen(false)}
-                      className="rounded-xl px-3 py-3 text-lg hover:bg-blush"
-                    >
-                      {t(ui.book)}
-                    </Link>
-                    <Link
-                      href="/proposal"
-                      onClick={() => setOpen(false)}
-                      className="rounded-xl px-3 py-3 text-lg hover:bg-blush"
-                    >
-                      {t(ui.walkthrough)}
-                    </Link>
-                  </nav>
+                  <Suspense fallback={null}>
+                    <MobileNav onNavigate={() => setOpen(false)} />
+                  </Suspense>
                 </SheetContent>
               </Sheet>
             </div>
@@ -133,7 +139,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-border bg-card text-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-32 md:grid-cols-4 md:pb-14">
           <div className="md:col-span-2">
-            <Logo className="h-16 w-auto" />
+            <Logo large />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(ui.addressShort)}</p>
             <p className="mt-3 text-sm text-muted-foreground">{t(ui.hours)}</p>
           </div>
