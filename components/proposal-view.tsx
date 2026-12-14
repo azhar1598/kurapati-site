@@ -110,8 +110,8 @@ export function ProposalView() {
           <h2 className="font-heading text-3xl tracking-tight">{te ? "రంగులు" : "Their colours"}</h2>
           <p className="mt-4 leading-relaxed">
             {te
-              ? "రంగులు మీ డిపార్ట్‌మెంట్ పోస్టర్ల లోగో నుంచి. ఊదా #6C30CC, గులాబి #CC68A4. తలపై శ్రీ, కింద lowercase kurapati, దాని కింద Children’s and Multispeciality Hospital. హెడర్, ఫుటర్‌లో ఉన్న గుర్తు ఆ పోస్టర్ల నుంచి మళ్లీ గీసినది. మాస్టర్ ఫైల్ వచ్చాక దాన్ని మారుస్తాం. పాత పిన్‌వీల్ లోగో వాడలేదు."
-              : "The colours are sampled from the logo on your department posters: purple #6C30CC and pink #CC68A4. శ్రీ sits above lowercase kurapati, with Children’s and Multispeciality Hospital underneath. The mark in the header and footer is a redraw from those posters, waiting on your master file. The older pinwheel logo is not used."}
+              ? "పేజీ రంగులు డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి: ఊదా #6C30CC, గులాబి #CC68A4. హెడర్, ఫుటర్‌లోని తల్లి-బిడ్డ గుర్తు మీరు పంపిన ఫైల్ నుంచి, ఆ ఫైల్ ఊదా #6237C9, గులాబి #B768A2. దాని పక్కనున్న పదం మాత్రమే మాస్టర్ ఫైల్ కోసం వేచి ఉంది. పాత పిన్‌వీల్ లోగో వాడలేదు."
+              : "The page colours follow the department posters: purple #6C30CC and pink #CC68A4. The parent-and-child mark in the header and footer is traced from the logo file you sent, in that file’s purple #6237C9 and pink #B768A2. Only the wordmark beside it still needs your master file. The older pinwheel logo is not used."}
           </p>
         </section>
 
