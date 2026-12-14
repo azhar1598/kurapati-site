@@ -90,8 +90,8 @@ export const home = {
   ],
   wingsTitle: { en: "The hospital, wing by wing", te: "విభాగం వారీగా ఆసుపత్రి" },
   wingsLede: {
-    en: "Pediatrics and neonatology are still the heart of the place. The posters now also name general medicine, surgery, endocrinology, neurology, and critical care that stays open.",
-    te: "పిల్లల వైద్యం, నవజాత శిశు సంరక్షణే ఇక్కడ గుండెకాయ. పోస్టర్లు ఇప్పుడు జనరల్ మెడిసిన్, శస్త్రచికిత్స, ఎండోక్రైనాలజీ, న్యూరాలజీ, తెరిచే ఉండే క్రిటికల్ కేర్‌ను కూడా చెబుతున్నాయి.",
+    en: "Pediatrics and neonatology are still why families come. The same building also has general medicine, surgery, endocrinology, neurology, and critical care that stays open.",
+    te: "కుటుంబాలు ఇక్కడికి పిల్లల వైద్యం, నవజాత శిశు సంరక్షణ కోసమే వస్తాయి. అదే భవనంలో జనరల్ మెడిసిన్, శస్త్రచికిత్స, ఎండోక్రైనాలజీ, న్యూరాలజీ, రాత్రంతా తెరిచి ఉండే క్రిటికల్ కేర్ కూడా ఉన్నాయి.",
   },
   founderKicker: { en: "The founder", te: "వ్యవస్థాపకులు" },
   founderTitle: {
