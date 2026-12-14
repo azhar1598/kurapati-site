@@ -1,11 +1,9 @@
 "use client"
 
 import Link from "next/link"
+import { DoctorPhoto } from "@/components/doctor-photo"
 import { awards, type Doctor } from "@/lib/content"
 import { useLang } from "@/lib/language"
-import { cn } from "@/lib/utils"
-
-const tones = { leaf: "bg-leaf", clay: "bg-clay", ink: "bg-ink" } as const
 
 export function DoctorView({ doctor }: { doctor: Doctor }) {
   const { lang } = useLang()
@@ -18,26 +16,13 @@ export function DoctorView({ doctor }: { doctor: Doctor }) {
       </Link>
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <span className={cn("grid size-28 place-items-center rounded-full font-heading text-4xl text-cream", tones[doctor.tone])}>
-            {doctor.initials}
-          </span>
-          <p className="mt-4 text-xs text-muted-foreground">
-            {lang === "te" ? "ఫోటో ఆసుపత్రిలో తీసిన తర్వాత వస్తుంది." : "A photograph comes after a morning at the hospital."}
-          </p>
+          <DoctorPhoto doctor={doctor} alt={doctor.name[lang]} className="size-40 sm:size-48" />
         </div>
         <div className="lg:col-span-8">
-          <p className="text-xs tracking-[0.18em] text-clay uppercase">{doctor.role[lang]}</p>
-          <h1 className="mt-3 font-heading text-5xl tracking-tight sm:text-6xl">{doctor.name[lang]}</h1>
+          {doctor.degrees.length > 0 ? <p className="text-sm font-semibold text-primary">{doctor.degrees.join(" · ")}</p> : null}
+          <h1 className="mt-2 font-heading text-5xl tracking-tight sm:text-6xl">{doctor.name[lang]}</h1>
+          <p className="mt-3 text-xs tracking-[0.18em] text-clay uppercase">{doctor.role[lang]}</p>
           <p className="mt-4 text-lg text-muted-foreground">{doctor.focus[lang]}</p>
-          {doctor.degrees.length > 0 ? (
-            <p className="mt-4 text-sm">{doctor.degrees.join(" · ")}</p>
-          ) : (
-            <p className="mt-4 rounded-2xl bg-blush px-4 py-3 text-sm">
-              {lang === "te"
-                ? "డిగ్రీ ఇంకా ముద్రించలేదు. ప్రారంభానికి ముందు వైద్యుడి పత్రాల నుంచి చేర్చుతాం."
-                : "A degree is not printed yet. It will be added from the doctor’s certificates before launch."}
-            </p>
-          )}
           <div className="mt-8 space-y-4 text-lg leading-relaxed">
             {doctor.paragraphs[lang].map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>

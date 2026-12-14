@@ -49,8 +49,8 @@ export const ui = {
     te: "ఆసుపత్రి ఇప్పటికే ప్రచురించిన సంఖ్యలు.",
   },
   portraits: {
-    en: "Initials stand in for portraits. We will photograph the doctors at the hospital, and we will not use stock faces.",
-    te: "ఫోటోల స్థానంలో ఆద్యక్షరాలు ఉన్నాయి. వైద్యులను ఆసుపత్రిలోనే ఫోటో తీస్తాం. స్టాక్ ముఖాలు పెట్టం.",
+    en: "These photographs are cropped from the hospital’s own department posters. A morning at the hospital can replace them. We will not use stock faces.",
+    te: "ఈ ఫోటోలు ఆసుపత్రి డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి కత్తిరించినవి. ఆసుపత్రిలో ఒక ఉదయం వాటి స్థానంలో కొత్తవి రావచ్చు. స్టాక్ ముఖాలు పెట్టం.",
   },
 }
 
@@ -90,8 +90,8 @@ export const home = {
   ],
   wingsTitle: { en: "The hospital, wing by wing", te: "విభాగం వారీగా ఆసుపత్రి" },
   wingsLede: {
-    en: "Pediatrics is still the heart of the place. The new campus puts adult medicine, surgery, and a laboratory beside it.",
-    te: "పిల్లల వైద్యమే ఇక్కడ గుండెకాయ. కొత్త క్యాంపస్‌లో పెద్దల వైద్యం, శస్త్రచికిత్స, ల్యాబ్ దాని పక్కనే ఉన్నాయి.",
+    en: "Pediatrics and neonatology are still the heart of the place. The posters now also name general medicine, surgery, endocrinology, neurology, and critical care that stays open.",
+    te: "పిల్లల వైద్యం, నవజాత శిశు సంరక్షణే ఇక్కడ గుండెకాయ. పోస్టర్లు ఇప్పుడు జనరల్ మెడిసిన్, శస్త్రచికిత్స, ఎండోక్రైనాలజీ, న్యూరాలజీ, తెరిచే ఉండే క్రిటికల్ కేర్‌ను కూడా చెబుతున్నాయి.",
   },
   founderKicker: { en: "The founder", te: "వ్యవస్థాపకులు" },
   founderTitle: {
@@ -135,22 +135,34 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "pediatrics",
-    title: { en: "Pediatrics & neonatology", te: "పిల్లలు & నవజాత శిశువులు" },
+    title: { en: "Pediatrics", te: "పిల్లల వైద్యం" },
     summary: {
-      en: "Newborns, infants, and children. This is the practice the hospital was built around.",
-      te: "నవజాత శిశువులు, పసిపిల్లలు, పిల్లలు. ఆసుపత్రి దీని చుట్టూనే నిలిచింది.",
+      en: "Infants and children. This is the practice the hospital was built around.",
+      te: "పసిపిల్లలు, పిల్లలు. ఆసుపత్రి దీని చుట్టూనే నిలిచింది.",
     },
     body: {
-      en: "Day-to-day illness, growth, feeding, and the newborn work that needs a pediatrician in the room. Dr Pradeep Kumar Kurapati leads this wing. Dr V. Brahma Kumar, MD (Paediatrics), practises pediatrics and neonatology beside him.",
-      te: "రోజువారీ జబ్బులు, పెరుగుదల, పాలివ్వడం, నవజాత శిశువుకు వైద్యుడు అవసరమైన పని. డా. ప్రదీప్ కుమార్ కురపాటి ఈ విభాగాన్ని నడుపుతారు. డా. వి. బ్రహ్మ కుమార్, ఎండీ (పీడియాట్రిక్స్), పిల్లలు మరియు నవజాత శిశు సంరక్షణ చూస్తారు.",
+      en: "Day-to-day illness, growth, and feeding. Dr Pradeep Kumar Kurapati, MD (Paed), leads this wing. Dr V. Brahma Kumar, MD (Paed), practises beside him.",
+      te: "రోజువారీ జబ్బులు, పెరుగుదల, పాలివ్వడం. డా. ప్రదీప్ కుమార్ కురపాటి, ఎండీ (పీడ్), ఈ విభాగాన్ని నడుపుతారు. డా. వి. బ్రహ్మ కుమార్, ఎండీ (పీడ్), ఆయన పక్కనే చూస్తారు.",
+    },
+  },
+  {
+    id: "neonatology",
+    title: { en: "Neonatology", te: "నవజాత శిశు సంరక్షణ" },
+    summary: {
+      en: "Newborn care, including the work a baby cannot wait for.",
+      te: "నవజాత శిశు సంరక్షణ. శిశువు ఆగలేని పని కూడా.",
+    },
+    body: {
+      en: "Dr Bhaskar Reddy, MD (Paed), FNNF, is the neonatologist named on the hospital’s pediatrics poster. Dr Pradeep Kumar Kurapati is listed as a neonatologist as well. A newborn who will not feed, is breathing hard, or turns yellow on the first day should come to casualty.",
+      te: "ఆసుపత్రి పిల్లల పోస్టర్‌లో నవజాత శిశు వైద్యులుగా డా. భాస్కర్ రెడ్డి, ఎండీ (పీడ్), ఎఫ్‌ఎన్‌ఎన్‌ఎఫ్ పేరు ఉంది. డా. ప్రదీప్ కుమార్ కురపాటి కూడా నవజాత శిశు వైద్యులుగా ఉన్నారు. పాలు తాగని, శ్వాస కష్టంగా ఉన్న, లేక మొదటి రోజే పసుపు రంగు వచ్చిన శిశువును క్యాజువాలిటీకి తీసుకురండి.",
     },
   },
   {
     id: "intensive",
-    title: { en: "NICU, PICU, and casualty", te: "ఎన్‌ఐసీయూ, పీఐసీయూ, క్యాజువాలిటీ" },
+    title: { en: "Critical care, 24×7", te: "క్రిటికల్ కేర్, 24×7" },
     summary: {
-      en: "Critical care for newborns and children, and a casualty door that stays open.",
-      te: "నవజాత శిశువులకు, పిల్లలకు క్రిటికల్ కేర్. క్యాజువాలిటీ తలుపు తెరిచే ఉంటుంది.",
+      en: "NICU, PICU, and a casualty door that stays open all night.",
+      te: "ఎన్‌ఐసీయూ, పీఐసీయూ, రాత్రంతా తెరిచి ఉండే క్యాజువాలిటీ.",
     },
     body: {
       en: "The Hans India describes the hospital’s NICU and PICU as part of how the children’s hospital grew. Casualty is published as open 24 hours. If a child cannot wait for OPD, this is the door, not the appointment form.",
@@ -171,26 +183,62 @@ export const services: Service[] = [
   },
   {
     id: "medicine",
-    title: { en: "Medicine", te: "మెడిసిన్" },
+    title: { en: "General medicine", te: "జనరల్ మెడిసిన్" },
     summary: {
-      en: "Adult care on the same campus: common illness, long-term conditions, prevention.",
-      te: "అదే క్యాంపస్‌లో పెద్దల సంరక్షణ: సాధారణ జబ్బులు, దీర్ఘకాల వ్యాధులు, నివారణ.",
+      en: "Adult illness, long-term conditions, and the emergency side of the same campus.",
+      te: "పెద్దల జబ్బులు, దీర్ఘకాల వ్యాధులు, అదే క్యాంపస్‌లో ఎమర్జెన్సీ.",
     },
     body: {
-      en: "Dr Sadhan Siddarth is listed for adult medicine. Dr Muzeeb Afzal is listed for hormones, diabetes, and endocrine disorders. Their degree lines are not on the hospital site yet. This concept leaves them blank until the doctors confirm them.",
-      te: "పెద్దల వైద్యానికి డా. సాధన్ సిద్ధార్థ్ పేరు ఉంది. హార్మోన్లు, మధుమేహం, ఎండోక్రైన్ సమస్యలకు డా. ముజీబ్ అఫ్జల్ పేరు ఉంది. డిగ్రీలు ఆసుపత్రి సైట్‌లో ఇంకా లేవు. వైద్యులు ధృవీకరించే వరకు ఈ నమూనాలో ఖాళీగా ఉంచాం.",
+      en: "Dr Sadhan Siddarth, MD (Gen. Med), is listed for general medicine and emergency. Call the desk and ask who is on the floor that day.",
+      te: "జనరల్ మెడిసిన్ మరియు ఎమర్జెన్సీకి డా. సాధన్ సిద్ధార్థ్, ఎండీ (జనరల్ మెడిసిన్). ఆ రోజు ఎవరు ఉంటారో డెస్క్‌ను అడగండి.",
     },
   },
   {
     id: "surgery",
-    title: { en: "Surgery", te: "శస్త్రచికిత్స" },
+    title: { en: "General and laparoscopic surgery", te: "జనరల్ & లాపరోస్కోపిక్ సర్జరీ" },
     summary: {
-      en: "Laparoscopic and general surgery, and surgery for infants and children.",
-      te: "లాపరోస్కోపిక్, జనరల్ సర్జరీ, శిశువులు మరియు పిల్లల శస్త్రచికిత్స.",
+      en: "Minimally invasive surgery and general surgical care.",
+      te: "తక్కువ కోతతో శస్త్రచికిత్స, జనరల్ సర్జరీ.",
     },
     body: {
-      en: "Dr N. Anil Kumar, MS (General Surgery), is listed for laparoscopic and general surgery. Dr Ravindar is listed for operations on infants, children, and adolescents. Dr Ravindar’s degree line is still to be confirmed.",
-      te: "లాపరోస్కోపిక్, జనరల్ సర్జరీకి డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ). శిశువులు, పిల్లలు, యుక్తవయస్కుల ఆపరేషన్లకు డా. రవీందర్. ఆయన డిగ్రీ ఇంకా ధృవీకరణ కోసం ఉంది.",
+      en: "Dr N. Anil Kumar, MS (Gen. Surgery), is listed for laparoscopic and general surgery. Families coming for an operation should call and ask which surgeon is operating. This page does not invent a theatre list.",
+      te: "లాపరోస్కోపిక్, జనరల్ సర్జరీకి డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ). ఆపరేషన్ కోసం వచ్చే కుటుంబాలు ఆ రోజు ఏ సర్జన్ ఉంటారో కాల్ చేసి అడగాలి. ఈ పేజీ థియేటర్ లిస్టు కల్పించదు.",
+    },
+  },
+  {
+    id: "pediatric-surgery",
+    title: { en: "Pediatric surgery", te: "పిల్లల శస్త్రచికిత్స" },
+    summary: {
+      en: "Operations for infants, children, and adolescents.",
+      te: "శిశువులు, పిల్లలు, యుక్తవయస్కుల ఆపరేషన్లు.",
+    },
+    body: {
+      en: "Dr Ravindar, MS, MCh, is the pediatric surgeon on the hospital’s surgery poster. His full name is not printed there. Parents booking a child’s operation should confirm the surgeon with the desk.",
+      te: "ఆసుపత్రి సర్జరీ పోస్టర్‌లో పిల్లల శస్త్రచికిత్స నిపుణులుగా డా. రవీందర్, ఎంఎస్, ఎంసీహెచ్. పూర్తి పేరు అక్కడ లేదు. పిల్లల ఆపరేషన్ బుక్ చేసే తల్లిదండ్రులు సర్జన్‌ను డెస్క్‌తో ధృవీకరించుకోవాలి.",
+    },
+  },
+  {
+    id: "endocrinology",
+    title: { en: "Endocrinology", te: "ఎండోక్రైనాలజీ" },
+    summary: {
+      en: "Hormones, diabetes, and endocrine disorders.",
+      te: "హార్మోన్లు, మధుమేహం, ఎండోక్రైన్ సమస్యలు.",
+    },
+    body: {
+      en: "Dr Muzeeb Afzal, MD, DM (Endo), is the endocrinologist named on the hospital’s poster.",
+      te: "ఆసుపత్రి పోస్టర్‌లో ఎండోక్రైనాలజిస్ట్‌గా డా. ముజీబ్ అఫ్జల్, ఎండీ, డీఎం (ఎండో).",
+    },
+  },
+  {
+    id: "neurology",
+    title: { en: "Neurology", te: "న్యూరాలజీ" },
+    summary: {
+      en: "A consultant neurophysician on the same campus.",
+      te: "అదే క్యాంపస్‌లో కన్సల్టెంట్ న్యూరోఫిజీషియన్.",
+    },
+    body: {
+      en: "Dr Katragadda Prasanthi, MD (Gen. Med), DM Neurology, is the consultant neurophysician. She is a gold medalist from Coimbatore Government Medical College. Her poster names movement disorders, and Botox and nerve blocks, as the work she specialises in. That poster’s longer condition list is not a guide for diagnosing at home.",
+      te: "కన్సల్టెంట్ న్యూరోఫిజీషియన్ డా. కత్రగడ్డ ప్రశాంతి, ఎండీ (జనరల్ మెడిసిన్), డీఎం న్యూరాలజీ. కోయంబత్తూరు ప్రభుత్వ వైద్య కళాశాల గోల్డ్ మెడలిస్ట్. ఆమె పోస్టర్ మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్ మరియు నరాల బ్లాక్స్‌ను ఆమె ప్రత్యేకతగా చెబుతుంది. ఆ పోస్టర్‌లోని పొడవైన వ్యాధుల జాబితా ఇంట్లో రోగం నిర్ధారించుకోవడానికి కాదు.",
     },
   },
   {
@@ -209,13 +257,13 @@ export const services: Service[] = [
 
 export type Doctor = {
   slug: string
+  photo: string
   initials: string
   tone: "leaf" | "clay" | "ink"
   group: "children" | "adults" | "surgery"
   name: Copy
   role: Copy
   degrees: string[]
-  pending: boolean
   focus: Copy
   paragraphs: Record<Lang, string[]>
 }
@@ -223,29 +271,29 @@ export type Doctor = {
 export const doctors: Doctor[] = [
   {
     slug: "pradeep-kumar-kurapati",
+    photo: "/doctors/pradeep.jpg",
     initials: "PK",
     tone: "leaf",
     group: "children",
-    name: { en: "Dr Kurapati Pradeep Kumar", te: "డా. కురపాటి ప్రదీప్ కుమార్" },
+    name: { en: "Dr Pradeep Kumar Kurapati", te: "డా. ప్రదీప్ కుమార్ కురపాటి" },
     role: {
-      en: "Founder, pediatrician and neonatologist",
-      te: "వ్యవస్థాపకులు, పిల్లల & నవజాత శిశు వైద్యులు",
+      en: "Pediatrician and neonatologist",
+      te: "పిల్లల & నవజాత శిశు వైద్యులు",
     },
-    degrees: ["MBBS", "MD (Paediatrics)", "LLB"],
-    pending: false,
+    degrees: ["MD (Paed)", "LLB", "MA (Lit)"],
     focus: {
       en: "The children’s practice, and the reason the hospital is in Khammam at all.",
       te: "పిల్లల వైద్యం, ఆసుపత్రి ఖమ్మంలో ఉండటానికి కారణం.",
     },
     paragraphs: {
       en: [
-        "He grew up in Khammam. His MBBS is from Rajiv Gandhi University of Health Sciences, 2007. His MD in Paediatrics is from Sri Devaraj Urs Medical College, Kolar, 2010. He also holds an LLB, and medical registration 72929.",
+        "He grew up in Khammam. His MBBS is from Rajiv Gandhi University of Health Sciences, 2007. His MD in Paediatrics is from Sri Devaraj Urs Medical College, Kolar, 2010. A hospital poster also prints LLB and MA (Lit) beside his name. Medical registration 72929.",
         "He taught at Mamata Medical College in Khammam, then left teaching to open Kurapati Children’s Hospital. The hospital’s own site says since 2012. The Hans India, writing in 2026, dates the children’s hospital to 2011. Both can be true of a first year and a public founding. The year on the door should be the one he wants printed.",
         "A child lost to thalassemia during his training set a second line of work: blood donation, and attention for children who need transfusion again and again. He presides over YUVAM and leads SRIKA, a society for the education of girls from families with little money. He is a member of the District Legal Services Authority, Khammam, and of the legal committee of IMA Telangana.",
         "In February 2026, Agriculture Minister Tummala Nageswara Rao inaugurated the multispeciality campus at the old Abhaya building. In July 2026 the Indian Medical Association gave him the Ketan Desai Young Leader Award for the pediatric work and the community work around it.",
       ],
       te: [
-        "ఆయన ఖమ్మంలో పెరిగారు. ఎంబీబీఎస్ రాజీవ్ గాంధీ యూనివర్సిటీ ఆఫ్ హెల్త్ సైన్సెస్, 2007. పీడియాట్రిక్స్‌లో ఎండీ శ్రీ దేవరాజ్ అర్స్ మెడికల్ కాలేజీ, కోలార్, 2010. ఎల్‌ఎల్‌బీ కూడా ఉంది. వైద్య నమోదు 72929.",
+        "ఆయన ఖమ్మంలో పెరిగారు. ఎంబీబీఎస్ రాజీవ్ గాంధీ యూనివర్సిటీ ఆఫ్ హెల్త్ సైన్సెస్, 2007. పీడియాట్రిక్స్‌లో ఎండీ శ్రీ దేవరాజ్ అర్స్ మెడికల్ కాలేజీ, కోలార్, 2010. ఆసుపత్రి పోస్టర్ ఆయన పేరు పక్కన ఎల్‌ఎల్‌బీ, ఎంఏ (లిట్) కూడా ముద్రించింది. వైద్య నమోదు 72929.",
         "ఖమ్మం మమత మెడికల్ కాలేజీలో బోధించి, బోధన వదిలి కురపాటి చిల్డ్రన్స్ హాస్పిటల్ తెరిచారు. ఆసుపత్రి సైట్ 2012 నుండి అంటుంది. 2026లో ది హన్స్ ఇండియా 2011 అంటుంది. మొదటి సంవత్సరం, బయట చెప్పుకున్న సంవత్సరం రెండూ కావచ్చు. తలుపు మీద ఏ సంవత్సరం ఉండాలో ఆయనే చెప్పాలి.",
         "చదువులో థలసీమియాతో ఒక పిల్లవాడిని కోల్పోవడం రెండో పనికి దారి తీసింది. రక్తదానం, మళ్లీ మళ్లీ రక్తం అవసరమైన పిల్లల జాగ్రత్త. ఆయన యువం అధ్యక్షులు. తక్కువ ఆర్థిక పరిస్థితి ఉన్న అమ్మాయిల చదువు కోసం శ్రీకను నడుపుతారు. ఖమ్మం జిల్లా లీగల్ సర్వీసెస్ అథారిటీ సభ్యులు, ఐఎంఏ తెలంగాణ లీగల్ కమిటీ సభ్యులు.",
         "ఫిబ్రవరి 2026లో వ్యవసాయ శాఖ మంత్రి తుమ్మల నాగేశ్వరరావు పాత అభయ భవనంలో మల్టీస్పెషాలిటీ క్యాంపస్‌ను ప్రారంభించారు. జూలై 2026లో ఇండియన్ మెడికల్ అసోసియేషన్ పిల్లల వైద్యానికి, దాని చుట్టూ ఉన్న సామాజిక పనికి కేతన్ దేశాయ్ యంగ్ లీడర్ అవార్డు ఇచ్చింది.",
@@ -254,111 +302,157 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "brahma-kumar",
+    photo: "/doctors/brahma.jpg",
     initials: "BK",
     tone: "clay",
     group: "children",
     name: { en: "Dr V. Brahma Kumar", te: "డా. వి. బ్రహ్మ కుమార్" },
-    role: { en: "Pediatrician and neonatologist", te: "పిల్లల & నవజాత శిశు వైద్యులు" },
-    degrees: ["MD (Paediatrics)"],
-    pending: false,
+    role: { en: "Pediatrician", te: "పిల్లల వైద్యులు" },
+    degrees: ["MD (Paed)"],
     focus: {
       en: "Newborn intensive care and the everyday health of infants and children.",
       te: "నవజాత శిశు ఇంటెన్సివ్ కేర్, పసిపిల్లలు మరియు పిల్లల రోజువారీ ఆరోగ్యం.",
     },
     paragraphs: {
       en: [
-        "The hospital lists Dr V. Brahma Kumar as a pediatrician and neonatologist, MD (Paediatrics), for neonatal intensive care and children’s health. This page stops there. A longer biography should come from him, in his own words, before launch.",
+        "The hospital’s pediatrics poster lists Dr V. Brahma Kumar, MD (Paed), as a pediatrician. This page stops there. A longer biography should come from him, in his own words, before launch.",
       ],
       te: [
-        "నవజాత శిశు ఇంటెన్సివ్ కేర్, పిల్లల ఆరోగ్యానికి ఆసుపత్రి డా. వి. బ్రహ్మ కుమార్‌ను పిల్లల & నవజాత శిశు వైద్యులుగా, ఎండీ (పీడియాట్రిక్స్)గా చూపిస్తుంది. ఈ పేజీ అక్కడితో ఆగుతుంది. పెద్ద పరిచయం ఆయన మాటల్లోనే, ప్రారంభానికి ముందు రావాలి.",
+        "ఆసుపత్రి పిల్లల పోస్టర్ డా. వి. బ్రహ్మ కుమార్, ఎండీ (పీడ్)ను పిల్లల వైద్యులుగా చూపిస్తుంది. ఈ పేజీ అక్కడితో ఆగుతుంది. పెద్ద పరిచయం ఆయన మాటల్లోనే, ప్రారంభానికి ముందు రావాలి.",
+      ],
+    },
+  },
+  {
+    slug: "bhaskar-reddy",
+    photo: "/doctors/bhaskar.jpg",
+    initials: "BR",
+    tone: "ink",
+    group: "children",
+    name: { en: "Dr Bhaskar Reddy", te: "డా. భాస్కర్ రెడ్డి" },
+    role: { en: "Neonatologist", te: "నవజాత శిశు వైద్యులు" },
+    degrees: ["MD (Paed)", "FNNF"],
+    focus: {
+      en: "Newborn care.",
+      te: "నవజాత శిశు సంరక్షణ.",
+    },
+    paragraphs: {
+      en: [
+        "The hospital’s pediatrics poster lists Dr Bhaskar Reddy as a neonatologist, MD (Paed), FNNF. A longer biography should come from him before launch.",
+      ],
+      te: [
+        "ఆసుపత్రి పిల్లల పోస్టర్ డా. భాస్కర్ రెడ్డిని నవజాత శిశు వైద్యులుగా, ఎండీ (పీడ్), ఎఫ్‌ఎన్‌ఎన్‌ఎఫ్‌గా చూపిస్తుంది. పెద్ద పరిచయం ఆయన నుంచి, ప్రారంభానికి ముందు రావాలి.",
       ],
     },
   },
   {
     slug: "anil-kumar",
+    photo: "/doctors/anil.jpg",
     initials: "AK",
     tone: "ink",
     group: "surgery",
     name: { en: "Dr N. Anil Kumar", te: "డా. ఎన్. అనిల్ కుమార్" },
     role: { en: "General and laparoscopic surgeon", te: "జనరల్ & లాపరోస్కోపిక్ సర్జన్" },
-    degrees: ["MS (General Surgery)"],
-    pending: false,
+    degrees: ["MS (Gen. Surgery)"],
     focus: {
       en: "Minimally invasive surgery and general surgical care.",
       te: "తక్కువ కోతతో శస్త్రచికిత్స, జనరల్ సర్జరీ.",
     },
     paragraphs: {
       en: [
-        "The hospital lists Dr N. Anil Kumar, MS (General Surgery), for laparoscopic procedures and general surgery. Families coming for an operation should call the desk and ask which surgeon is operating that day. This page does not invent a theatre list.",
+        "The hospital’s surgery poster lists Dr N. Anil Kumar, MS (Gen. Surgery), for general and laparoscopic surgery. Families coming for an operation should call the desk and ask which surgeon is operating that day. This page does not invent a theatre list.",
       ],
       te: [
-        "లాపరోస్కోపిక్ పద్ధతులు, జనరల్ సర్జరీకి ఆసుపత్రి డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ)ను చూపిస్తుంది. ఆపరేషన్ కోసం వచ్చే కుటుంబాలు డెస్క్‌కు కాల్ చేసి ఆ రోజు ఏ సర్జన్ ఉంటారో అడగాలి. ఈ పేజీ థియేటర్ లిస్టు కల్పించదు.",
+        "ఆసుపత్రి సర్జరీ పోస్టర్ డా. ఎన్. అనిల్ కుమార్, ఎంఎస్ (జనరల్ సర్జరీ)ను జనరల్ మరియు లాపరోస్కోపిక్ సర్జరీకి చూపిస్తుంది. ఆపరేషన్ కోసం వచ్చే కుటుంబాలు డెస్క్‌కు కాల్ చేసి ఆ రోజు ఏ సర్జన్ ఉంటారో అడగాలి. ఈ పేజీ థియేటర్ లిస్టు కల్పించదు.",
       ],
     },
   },
   {
     slug: "sadhan-siddarth",
+    photo: "/doctors/sadhan.jpg",
     initials: "SS",
     tone: "leaf",
     group: "adults",
     name: { en: "Dr Sadhan Siddarth", te: "డా. సాధన్ సిద్ధార్థ్" },
-    role: { en: "Physician", te: "ఫిజీషియన్" },
-    degrees: [],
-    pending: true,
+    role: { en: "General medicine and emergency", te: "జనరల్ మెడిసిన్ & ఎమర్జెన్సీ" },
+    degrees: ["MD (Gen. Med)"],
     focus: {
-      en: "Adult medicine, long-term illness, and prevention.",
-      te: "పెద్దల వైద్యం, దీర్ఘకాల వ్యాధులు, నివారణ.",
+      en: "Adult medicine and the emergency side of the hospital.",
+      te: "పెద్దల వైద్యం, ఆసుపత్రి ఎమర్జెన్సీ వైపు.",
     },
     paragraphs: {
       en: [
-        "The hospital describes Dr Sadhan Siddarth’s work as care for common adult illness, chronic disease, and prevention. A degree has not been published on the hospital site. It will be added from his certificates, not guessed.",
+        "The hospital’s poster lists Dr Sadhan Siddarth, MD (Gen. Med), for general medicine and emergency. A longer biography should come from him before launch.",
       ],
       te: [
-        "సాధారణ పెద్దల జబ్బులు, దీర్ఘకాల వ్యాధులు, నివారణ అని ఆసుపత్రి డా. సాధన్ సిద్ధార్థ్ పనిని వర్ణిస్తుంది. డిగ్రీ ఆసుపత్రి సైట్‌లో ప్రచురించలేదు. సర్టిఫికెట్ల నుంచి చేర్చుతాం. ఊహించం.",
+        "ఆసుపత్రి పోస్టర్ డా. సాధన్ సిద్ధార్థ్, ఎండీ (జనరల్ మెడిసిన్)ను జనరల్ మెడిసిన్ మరియు ఎమర్జెన్సీకి చూపిస్తుంది. పెద్ద పరిచయం ఆయన నుంచి, ప్రారంభానికి ముందు రావాలి.",
       ],
     },
   },
   {
     slug: "muzeeb-afzal",
+    photo: "/doctors/muzeeb.jpg",
     initials: "MA",
     tone: "clay",
     group: "adults",
     name: { en: "Dr Muzeeb Afzal", te: "డా. ముజీబ్ అఫ్జల్" },
-    role: { en: "Endocrinology", te: "ఎండోక్రైనాలజీ" },
-    degrees: [],
-    pending: true,
+    role: { en: "Endocrinologist", te: "ఎండోక్రైనాలజిస్ట్" },
+    degrees: ["MD", "DM (Endo)"],
     focus: {
       en: "Hormones, diabetes, and endocrine disorders.",
       te: "హార్మోన్లు, మధుమేహం, ఎండోక్రైన్ సమస్యలు.",
     },
     paragraphs: {
       en: [
-        "The hospital lists Dr Muzeeb Afzal for hormonal conditions, diabetes, and endocrine disorders. His qualifications are not printed on the current site. This concept refuses to supply an MD he has not been shown with.",
+        "The hospital’s endocrinology poster lists Dr Muzeeb Afzal, MD, DM (Endo). A longer biography should come from him before launch.",
       ],
       te: [
-        "హార్మోన్ సమస్యలు, మధుమేహం, ఎండోక్రైన్ రుగ్మతలకు ఆసుపత్రి డా. ముజీబ్ అఫ్జల్‌ను చూపిస్తుంది. అర్హతలు ప్రస్తుత సైట్‌లో లేవు. ఆయనతో చూపించని ఎండీని ఈ నమూనా రాయదు.",
+        "ఆసుపత్రి ఎండోక్రైనాలజీ పోస్టర్ డా. ముజీబ్ అఫ్జల్, ఎండీ, డీఎం (ఎండో)ను చూపిస్తుంది. పెద్ద పరిచయం ఆయన నుంచి, ప్రారంభానికి ముందు రావాలి.",
       ],
     },
   },
   {
     slug: "ravindar",
+    photo: "/doctors/ravindar.jpg",
     initials: "R",
     tone: "ink",
     group: "surgery",
     name: { en: "Dr Ravindar", te: "డా. రవీందర్" },
     role: { en: "Pediatric surgeon", te: "పిల్లల శస్త్రచికిత్స నిపుణులు" },
-    degrees: [],
-    pending: true,
+    degrees: ["MS", "MCh"],
     focus: {
       en: "Operations for infants, children, and adolescents.",
       te: "శిశువులు, పిల్లలు, యుక్తవయస్కుల ఆపరేషన్లు.",
     },
     paragraphs: {
       en: [
-        "The hospital describes Dr Ravindar as the surgeon for infants, children, and adolescents. A full name, initials, and degree are still to come from the hospital. Parents booking a child’s operation should confirm the surgeon with the desk.",
+        "The hospital’s surgery poster lists Dr Ravindar, MS, MCh, as the pediatric surgeon. His full name is not printed on that poster. Parents booking a child’s operation should confirm the surgeon with the desk.",
       ],
       te: [
-        "శిశువులు, పిల్లలు, యుక్తవయస్కుల సర్జన్‌గా ఆసుపత్రి డా. రవీందర్‌ను వర్ణిస్తుంది. పూర్తి పేరు, ఇనీషియల్స్, డిగ్రీ ఆసుపత్రి నుంచి రావాలి. పిల్లల ఆపరేషన్ బుక్ చేసే తల్లిదండ్రులు సర్జన్‌ను డెస్క్‌తో ధృవీకరించుకోవాలి.",
+        "ఆసుపత్రి సర్జరీ పోస్టర్ డా. రవీందర్, ఎంఎస్, ఎంసీహెచ్‌ను పిల్లల శస్త్రచికిత్స నిపుణులుగా చూపిస్తుంది. పూర్తి పేరు ఆ పోస్టర్‌లో లేదు. పిల్లల ఆపరేషన్ బుక్ చేసే తల్లిదండ్రులు సర్జన్‌ను డెస్క్‌తో ధృవీకరించుకోవాలి.",
+      ],
+    },
+  },
+  {
+    slug: "katragadda-prasanthi",
+    photo: "/doctors/prasanthi.jpg",
+    initials: "KP",
+    tone: "clay",
+    group: "adults",
+    name: { en: "Dr Katragadda Prasanthi", te: "డా. కత్రగడ్డ ప్రశాంతి" },
+    role: { en: "Consultant neurophysician", te: "కన్సల్టెంట్ న్యూరోఫిజీషియన్" },
+    degrees: ["MD (Gen. Med)", "DM (Neurology)"],
+    focus: {
+      en: "Movement disorders, Botox, and nerve blocks.",
+      te: "మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్, నరాల బ్లాక్స్.",
+    },
+    paragraphs: {
+      en: [
+        "The hospital’s neurology poster lists Dr Katragadda Prasanthi, MD (General Medicine), DM Neurology, as consultant neurophysician. She is a gold medalist from Coimbatore Government Medical College. The poster names movement disorders, and Botox and nerve blocks, as her specialist work.",
+        "The same poster prints a long list of conditions. This page does not repeat that list. It is not a way to decide, at home, what a symptom is.",
+      ],
+      te: [
+        "ఆసుపత్రి న్యూరాలజీ పోస్టర్ డా. కత్రగడ్డ ప్రశాంతి, ఎండీ (జనరల్ మెడిసిన్), డీఎం న్యూరాలజీని కన్సల్టెంట్ న్యూరోఫిజీషియన్‌గా చూపిస్తుంది. కోయంబత్తూరు ప్రభుత్వ వైద్య కళాశాల గోల్డ్ మెడలిస్ట్. పోస్టర్ మూవ్‌మెంట్ డిజార్డర్స్, బోటాక్స్ మరియు నరాల బ్లాక్స్‌ను ఆమె ప్రత్యేకతగా చెబుతుంది.",
+        "అదే పోస్టర్‌లో వ్యాధుల పొడవైన జాబితా ఉంది. ఈ పేజీ దాన్ని మళ్లీ రాయదు. ఇంట్లో లక్షణం ఏమిటో నిర్ణయించుకోవడానికి అది కాదు.",
       ],
     },
   },

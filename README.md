@@ -1,6 +1,6 @@
 # Kurapati Children’s Hospital — website concept
 
-A bilingual concept site for **Kurapati Children’s & Multispeciality Hospital**, Wyra Road, Khammam. Colours follow the reception-wall lockup: raspberry wordmark, navy desk, white. The older street board is blue (`#0056B7`) with a pinwheel. It is a walkthrough for the hospital, not a replacement for [kurapatihospital.com](https://kurapatihospital.com/) until they ask for that switch.
+A bilingual concept site for **Kurapati Children’s & Multispeciality Hospital**, Wyra Road, Khammam. Colours follow the logo on the hospital’s department posters: purple `#6C30CC` and pink `#CC68A4`. The header mark is a redraw, waiting on their master file. The older pinwheel is not used. It is a walkthrough for the hospital, not a replacement for [kurapatihospital.com](https://kurapatihospital.com/) until they ask for that switch.
 
 The public pages are what a parent would use: casualty, the doctors, four night-time notes, and a visit request that does not take payment. **How we would build this** (`/proposal`) is the page to open in the meeting.
 
@@ -20,6 +20,6 @@ npm start
 
 ## What is deliberately unfinished
 
-Photographs, three doctors’ degrees, Sunday hours, the gate PIN, and a WhatsApp number the desk actually reads. The proposal page lists those questions. The visit form keeps nothing: it shows the request on screen, and WhatsApp opens only if someone chooses it.
+Doctor headshots are cropped from the hospital’s department posters. Sunday hours, the gate PIN, Dr Ravindar’s full name, and a WhatsApp number the desk actually reads are still open. The logo is a redraw until the master file arrives. The proposal page lists those questions. The visit form keeps nothing: it shows the request on screen, and WhatsApp opens only if someone chooses it.
 
 Clinical facts are taken from the hospital’s own site, The Hans India (26 July 2026), Capital Information (2 February 2026), Skedoc, and a 2022 public profile. Parent notes are general guidance, not a diagnosis.

@@ -54,14 +54,13 @@
 }
 
 :root {
-  /* Sampled from the hospital, not invented.
-     Reception wall and the IndiaMART wordmark: raspberry.
-     Reception counter: navy. Street board "Kurapati": #0056B7. */
-  --cream: #f6fbfb;
-  --ink: #1a2140;
-  --leaf: #1e2448;
-  --clay: #a32058;
-  --blush: #fbe7ef;
+  /* Sampled from the logo on the department posters.
+     Purple #6C30CC, pink #CC68A4. The older pinwheel is not this brand. */
+  --cream: #f7f2fc;
+  --ink: #2a1248;
+  --leaf: #4a1a96;
+  --clay: #cc68a4;
+  --blush: #f8e6f4;
   --font-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-display-family: var(--font-nunito), var(--font-outfit), sans-serif;
   --background: var(--cream);
@@ -70,18 +69,18 @@
   --card-foreground: var(--ink);
   --popover: #ffffff;
   --popover-foreground: var(--ink);
-  --primary: #c23e6e;
+  --primary: #6c30cc;
   --primary-foreground: #fffafb;
-  --secondary: #eef6f6;
+  --secondary: #f3e9fa;
   --secondary-foreground: var(--ink);
-  --muted: #eef4f4;
-  --muted-foreground: #3e4864;
+  --muted: #f3eaf8;
+  --muted-foreground: #5c4674;
   --accent: var(--blush);
   --accent-foreground: var(--ink);
   --destructive: #b4233a;
-  --border: #e4d5dc;
-  --input: #e4d5dc;
-  --ring: #c23e6e;
+  --border: #eadcf3;
+  --input: #eadcf3;
+  --ring: #6c30cc;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -145,12 +144,12 @@
   }
   body {
     background-image:
-      radial-gradient(ellipse 70% 45% at 100% -10%, rgb(194 62 110 / 0.08), transparent 60%),
-      radial-gradient(ellipse 50% 40% at -10% 8%, rgb(0 86 183 / 0.06), transparent 55%);
+      radial-gradient(ellipse 70% 45% at 100% -10%, rgb(204 104 164 / 0.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at -10% 8%, rgb(108 48 204 / 0.1), transparent 55%);
     background-attachment: fixed;
   }
   ::selection {
-    background: rgb(194 62 110 / 0.22);
+    background: rgb(108 48 204 / 0.22);
   }
 }
 

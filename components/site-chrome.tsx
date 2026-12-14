@@ -13,27 +13,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { Logo } from "@/components/logo"
 import { hospital, nav, phones, ui } from "@/lib/content"
 import { useLang } from "@/lib/language"
 import { cn } from "@/lib/utils"
-
-function Mark() {
-  return (
-    <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
-      <svg viewBox="0 0 32 32" className="size-5" aria-hidden="true">
-        <circle cx="12" cy="11" r="3.1" fill="currentColor" />
-        <circle cx="20.5" cy="12.5" r="2.2" fill="currentColor" />
-        <path
-          d="M6.5 24.5c.8-5 3.2-7.6 6.2-7.6 1.8 0 3.1.7 4.3 1.8 1.1-1.5 2.3-2.3 3.8-2.3 2.4 0 4.2 2.2 5 5.6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    </span>
-  )
-}
 
 function DesktopNav() {
   const pathname = usePathname()
@@ -81,12 +64,12 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         </div>
         <header className="border-b border-border/80 bg-cream/90 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5">
-            <Link href="/" className="flex min-w-0 items-center gap-3">
-              <Mark />
-              <span className="min-w-0 text-primary">
-                <span className="block text-[11px] leading-none">కురపాటి</span>
-                <span className="mt-0.5 block font-heading text-xl leading-none font-extrabold lowercase">kurapati</span>
-              </span>
+            <Link
+              href="/"
+              aria-label="Kurapati Children's and Multispeciality Hospital"
+              className="min-w-0 shrink"
+            >
+              <Logo className="h-11 w-auto sm:h-14" />
             </Link>
             <Suspense fallback={<span className="ml-auto hidden lg:block" />}>
               <DesktopNav />
@@ -147,25 +130,24 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="content" className="flex-1">
         {children}
       </main>
-      <footer className="border-t border-border bg-ink text-cream">
+      <footer className="border-t border-border bg-card text-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-32 md:grid-cols-4 md:pb-14">
           <div className="md:col-span-2">
-            <p className="font-heading text-3xl font-extrabold tracking-tight lowercase">kurapati</p>
-            <p className="mt-1 text-sm text-primary">కురపాటి</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/75">{t(ui.addressShort)}</p>
-            <p className="mt-3 text-sm text-cream/75">{t(ui.hours)}</p>
+            <Logo className="h-16 w-auto" />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(ui.addressShort)}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{t(ui.hours)}</p>
           </div>
           <div className="space-y-2 text-sm">
             <a className="block hover:underline" href={`tel:${phones.emergency.tel}`}>
               {phones.emergency.display}
             </a>
-            <a className="block text-cream/75 hover:underline" href={`tel:${phones.desk.tel}`}>
+            <a className="block text-muted-foreground hover:underline" href={`tel:${phones.desk.tel}`}>
               {phones.desk.display}
             </a>
-            <a className="block text-cream/75 hover:underline" href={`tel:${phones.landline.tel}`}>
+            <a className="block text-muted-foreground hover:underline" href={`tel:${phones.landline.tel}`}>
               {phones.landline.display}
             </a>
-            <a className="block text-cream/75 hover:underline" href={`mailto:${hospital.email}`}>
+            <a className="block text-muted-foreground hover:underline" href={`mailto:${hospital.email}`}>
               {hospital.email}
             </a>
           </div>
@@ -173,10 +155,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <a className="block hover:underline" href={hospital.instagram} target="_blank" rel="noreferrer">
               {hospital.instagramHandle}
             </a>
-            <a className="block text-cream/75 hover:underline" href={hospital.facebook} target="_blank" rel="noreferrer">
+            <a className="block text-muted-foreground hover:underline" href={hospital.facebook} target="_blank" rel="noreferrer">
               Facebook
             </a>
-            <Link className="block text-cream/75 hover:underline" href="/proposal">
+            <Link className="block text-muted-foreground hover:underline" href="/proposal">
               {t(ui.walkthrough)}
             </Link>
           </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { DoctorPhoto } from "@/components/doctor-photo"
 import { buttonVariants } from "@/components/ui/button"
 import { doctors, guides, home, hospital, phones, services, ui } from "@/lib/content"
 import { kolkataClock } from "@/lib/hours"
@@ -20,7 +21,6 @@ export function HomeView() {
     return () => window.clearInterval(id)
   }, [])
 
-  const tones = { leaf: "bg-leaf", clay: "bg-clay", ink: "bg-ink" } as const
   const status = clock == null ? t(home.opdWaiting) : clock.opdOpen ? t(home.opdOpen) : t(home.opdClosed)
 
   return (
@@ -88,7 +88,7 @@ export function HomeView() {
               )}
             >
               <p className={cn("text-xs tracking-[0.16em] uppercase", index === 0 ? "text-blush" : "text-clay")}>
-                0{index + 1}
+                {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-4 font-heading text-3xl tracking-tight">{t(service.title)}</h3>
               <p className={cn("mt-3 leading-relaxed", index === 0 ? "text-cream/75" : "text-muted-foreground")}>
@@ -103,7 +103,7 @@ export function HomeView() {
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="text-xs tracking-[0.18em] text-clay uppercase">{t(home.founderKicker)}</p>
-            <p className="mt-4 font-heading text-7xl tracking-tight text-leaf">PK</p>
+            <DoctorPhoto doctor={doctors[0]} alt={t(doctors[0].name)} className="mt-4 size-36 sm:size-44" />
           </div>
           <div className="lg:col-span-8">
             <h2 className="font-heading text-4xl tracking-tight sm:text-5xl">{t(home.founderTitle)}</h2>
@@ -125,10 +125,9 @@ export function HomeView() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {doctors.map((doctor) => (
             <Link key={doctor.slug} href={`/doctors/${doctor.slug}`} className="rounded-[1.5rem] border border-border bg-card p-5 hover:border-leaf/40">
-              <span className={cn("grid size-12 place-items-center rounded-full font-heading text-cream", tones[doctor.tone])}>
-                {doctor.initials}
-              </span>
-              <h3 className="mt-4 font-heading text-2xl tracking-tight">{t(doctor.name)}</h3>
+              <DoctorPhoto doctor={doctor} className="size-16" />
+              <p className="mt-4 text-xs font-semibold text-primary">{doctor.degrees.join(" · ")}</p>
+              <h3 className="mt-1 font-heading text-2xl tracking-tight">{t(doctor.name)}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{t(doctor.role)}</p>
             </Link>
           ))}

@@ -25,8 +25,8 @@ const asks = [
     te: "గేటు మీద పిన్: 507001ా లేక 507111ా?",
   },
   {
-    en: "Degrees for Dr Sadhan Siddarth, Dr Muzeeb Afzal, and Dr Ravindar, plus Dr Ravindar’s full name.",
-    te: "డా. సాధన్ సిద్ధార్థ్, డా. ముజీబ్ అఫ్జల్, డా. రవీందర్ డిగ్రీలు, మరియు డా. రవీందర్ పూర్తి పేరు.",
+    en: "Dr Ravindar’s full name, and a check that every degree line matches the certificates. The lines on the doctor pages come from your posters.",
+    te: "డా. రవీందర్ పూర్తి పేరు, మరియు ప్రతి డిగ్రీ పంక్తి సర్టిఫికెట్‌తో సరిపోతుందా అనే చూపు. వైద్యుల పేజీల డిగ్రీలు మీ పోస్టర్ల నుంచి.",
   },
   {
     en: "Is a consultation still waived for children with thalassemia? A 2022 profile said so. We have not printed it as current policy.",
@@ -110,8 +110,8 @@ export function ProposalView() {
           <h2 className="font-heading text-3xl tracking-tight">{te ? "రంగులు" : "Their colours"}</h2>
           <p className="mt-4 leading-relaxed">
             {te
-              ? "మొదటి నమూనా ఆకుపచ్చ, మట్టి రంగులు. అవి వాళ్లవి కావు. కొత్త రిసెప్షన్ గోడ మీద కురపాటి అనే తెలుగు, దాని కింద raspberry రంగు lowercase kurapati, తల్లి-బిడ్డ గుర్తు. డెస్క్ నేవీ. పాత వీధి బోర్డు నీలం, దాదాపు #0056B7, నాలుగు రంగుల చక్రం. ఈ వెర్షన్ గోడను అనుసరిస్తుంది. వారి వెబ్‌సైట్ ఫైల్ వేరైతే ఆ ఫైల్ పంపితే దానికి సరిపోతుంది. kurapatihospital.com ఇక్కడ తెరవలేదు."
-              : "The first pass was green and clay. Those are not their colours. On the new reception wall the lockup is కురపాటి above a raspberry lowercase kurapati, with a parent-and-child mark. The desk is navy. The older street board is blue, about #0056B7, with a four-colour pinwheel. This version follows the wall, which is also the mark on their IndiaMART logo. If the website file they already paid for uses a different swatch, that file replaces this. kurapatihospital.com does not resolve from here, so this is from the building and the logo, not from their stylesheet."}
+              ? "రంగులు మీ డిపార్ట్‌మెంట్ పోస్టర్ల లోగో నుంచి. ఊదా #6C30CC, గులాబి #CC68A4. తలపై శ్రీ, కింద lowercase kurapati, దాని కింద Children’s and Multispeciality Hospital. హెడర్, ఫుటర్‌లో ఉన్న గుర్తు ఆ పోస్టర్ల నుంచి మళ్లీ గీసినది. మాస్టర్ ఫైల్ వచ్చాక దాన్ని మారుస్తాం. పాత పిన్‌వీల్ లోగో వాడలేదు."
+              : "The colours are sampled from the logo on your department posters: purple #6C30CC and pink #CC68A4. శ్రీ sits above lowercase kurapati, with Children’s and Multispeciality Hospital underneath. The mark in the header and footer is a redraw from those posters, waiting on your master file. The older pinwheel logo is not used."}
           </p>
         </section>
 
