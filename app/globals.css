@@ -54,31 +54,34 @@
 }
 
 :root {
-  --cream: oklch(0.972 0.014 88);
-  --ink: oklch(0.28 0.028 55);
-  --leaf: oklch(0.37 0.055 168);
-  --clay: oklch(0.52 0.15 42);
-  --blush: oklch(0.93 0.03 70);
+  /* Sampled from the hospital, not invented.
+     Reception wall and the IndiaMART wordmark: raspberry.
+     Reception counter: navy. Street board "Kurapati": #0056B7. */
+  --cream: #f6fbfb;
+  --ink: #1a2140;
+  --leaf: #1e2448;
+  --clay: #a32058;
+  --blush: #fbe7ef;
   --font-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-display-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display-family: var(--font-nunito), var(--font-outfit), sans-serif;
   --background: var(--cream);
   --foreground: var(--ink);
-  --card: oklch(0.985 0.01 90);
+  --card: #ffffff;
   --card-foreground: var(--ink);
-  --popover: oklch(0.985 0.01 90);
+  --popover: #ffffff;
   --popover-foreground: var(--ink);
-  --primary: var(--leaf);
-  --primary-foreground: oklch(0.97 0.012 90);
-  --secondary: oklch(0.94 0.02 80);
+  --primary: #c23e6e;
+  --primary-foreground: #fffafb;
+  --secondary: #eef6f6;
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.945 0.016 85);
-  --muted-foreground: oklch(0.46 0.03 55);
+  --muted: #eef4f4;
+  --muted-foreground: #3e4864;
   --accent: var(--blush);
   --accent-foreground: var(--ink);
-  --destructive: oklch(0.52 0.18 28);
-  --border: oklch(0.88 0.02 75);
-  --input: oklch(0.86 0.02 75);
-  --ring: var(--leaf);
+  --destructive: #b4233a;
+  --border: #e4d5dc;
+  --input: #e4d5dc;
+  --ring: #c23e6e;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -142,12 +145,12 @@
   }
   body {
     background-image:
-      radial-gradient(ellipse 70% 45% at 100% -10%, oklch(0.9 0.05 50 / 0.45), transparent 60%),
-      radial-gradient(ellipse 50% 40% at -10% 10%, oklch(0.88 0.04 170 / 0.28), transparent 55%);
+      radial-gradient(ellipse 70% 45% at 100% -10%, rgb(194 62 110 / 0.08), transparent 60%),
+      radial-gradient(ellipse 50% 40% at -10% 8%, rgb(0 86 183 / 0.06), transparent 55%);
     background-attachment: fixed;
   }
   ::selection {
-    background: oklch(0.52 0.15 42 / 0.28);
+    background: rgb(194 62 110 / 0.22);
   }
 }
 

@@ -19,16 +19,17 @@ import { cn } from "@/lib/utils"
 
 function Mark() {
   return (
-    <span className="grid size-9 place-items-center rounded-full bg-leaf text-cream">
+    <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
       <svg viewBox="0 0 32 32" className="size-5" aria-hidden="true">
+        <circle cx="12" cy="11" r="3.1" fill="currentColor" />
+        <circle cx="20.5" cy="12.5" r="2.2" fill="currentColor" />
         <path
-          d="M6 22c4-7 7.2-10.5 10-10.5S22 15 26 22"
+          d="M6.5 24.5c.8-5 3.2-7.6 6.2-7.6 1.8 0 3.1.7 4.3 1.8 1.1-1.5 2.3-2.3 3.8-2.3 2.4 0 4.2 2.2 5 5.6"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
-        <circle cx="16" cy="9.5" r="1.6" fill="currentColor" className="text-clay" />
       </svg>
     </span>
   )
@@ -82,11 +83,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5">
             <Link href="/" className="flex min-w-0 items-center gap-3">
               <Mark />
-              <span className="min-w-0">
-                <span className="block font-heading text-lg leading-none tracking-tight">Kurapati</span>
-                <span className="mt-1 block truncate text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                  {lang === "te" ? "ఖమ్మం" : "Khammam"}
-                </span>
+              <span className="min-w-0 text-primary">
+                <span className="block text-[11px] leading-none">కురపాటి</span>
+                <span className="mt-0.5 block font-heading text-xl leading-none font-extrabold lowercase">kurapati</span>
               </span>
             </Link>
             <Suspense fallback={<span className="ml-auto hidden lg:block" />}>
@@ -151,7 +150,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-border bg-ink text-cream">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-32 md:grid-cols-4 md:pb-14">
           <div className="md:col-span-2">
-            <p className="font-heading text-3xl tracking-tight">Kurapati</p>
+            <p className="font-heading text-3xl font-extrabold tracking-tight lowercase">kurapati</p>
+            <p className="mt-1 text-sm text-primary">కురపాటి</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/75">{t(ui.addressShort)}</p>
             <p className="mt-3 text-sm text-cream/75">{t(ui.hours)}</p>
           </div>

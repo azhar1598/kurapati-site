@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
-import { Fraunces, Noto_Sans_Telugu, Outfit } from "next/font/google"
+import { Noto_Sans_Telugu, Nunito, Outfit } from "next/font/google"
 import { LanguageProvider } from "@/lib/language"
 import { SiteChrome } from "@/components/site-chrome"
 import "./globals.css"
 
-const display = Fraunces({
+const display = Nunito({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-nunito",
   display: "swap",
 })
 
