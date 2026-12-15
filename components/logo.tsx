@@ -23,15 +23,9 @@ export function Logo({ large = false }: { large?: boolean }) {
       <Mark className={large ? "h-24 w-auto shrink-0" : "h-16 w-auto shrink-0 sm:h-[4.75rem]"} />
       <span className="min-w-0">
         <span
-          className={cn("block leading-none font-bold text-[#6237C9]", large ? "text-lg" : "text-sm sm:text-base")}
-          style={{ fontFamily: "var(--font-telugu), 'Noto Sans Telugu', sans-serif" }}
-        >
-          శ్రీ
-        </span>
-        <span
           className={cn(
             "block font-heading leading-none font-extrabold tracking-tight text-[#6237C9] lowercase",
-            large ? "mt-1 text-5xl" : "mt-0.5 text-[1.85rem] sm:text-[2.4rem]",
+            large ? "text-5xl" : "text-[1.85rem] sm:text-[2.4rem]",
           )}
         >
           kurapati
