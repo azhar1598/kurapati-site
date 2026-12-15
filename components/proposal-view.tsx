@@ -123,8 +123,8 @@ export function ProposalView() {
           <div className="mt-4 space-y-4 leading-relaxed">
             <p>
               {te
-                ? "వైద్యుల ఫోటోలు మీ డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి కత్తిరించినవి. ఆసుపత్రిలో ఒక ఉదయం వాటి స్థానంలో కొత్తవి రావచ్చు. స్టాక్ ముఖాలు పెట్టం. గుర్తించగల పిల్లల ఫోటోలు సైట్‌లో పెట్టం."
-                : "The doctor photographs are cropped from your department posters. A morning at the hospital can replace them. We will not use stock faces, and we will not put photographs of identifiable children on the site."}
+                ? "వైద్యుల ఫోటోలు మీ డిపార్ట్‌మెంట్ పోస్టర్ల నుంచి కత్తిరించినవి. ఆసుపత్రిలో ఒక ఉదయం వాటి స్థానంలో కొత్తవి రావచ్చు. స్టాక్ ముఖాలు పెట్టం. సమాజం పేజీలోని థలసీమియా దినోత్సవ ఫోటోలో పిల్లల ముఖాలు గోప్యత కోసం మసకబార్చాము."
+                : "The doctor photographs are cropped from your department posters. A morning at the hospital can replace them. We will not use stock faces, and on the Community page the children’s faces in the Thalassemia Day photograph are blurred for privacy."}
             </p>
             <p>
               {te

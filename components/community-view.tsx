@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { PageIntro } from "@/components/page-intro"
 import { hospital, ui } from "@/lib/content"
 import { useLang } from "@/lib/language"
@@ -35,6 +36,39 @@ const blocks = [
   },
 ]
 
+const captions = {
+  thalassemiaAlt: {
+    en: "World Thalassemia Day gathering in Khammam hosted with TSCS and IAP Khammam PATS, with Dr Pradeep Kumar Kurapati and families; children’s faces are blurred for privacy.",
+    te: "టీఎస్‌సీఎస్, ఐఏపీ ఖమ్మం పాట్స్‌తో కలిసి ఖమ్మంలో జరిగిన ప్రపంచ థలసీమియా దినోత్సవ కార్యక్రమం; గోప్యత కోసం పిల్లల ముఖాలు మసకబార్చాము.",
+  },
+  thalassemiaCaption: {
+    en: "World Thalassemia Day in Khammam with TSCS and IAP Khammam PATS. Children’s faces are blurred for privacy.",
+    te: "టీఎస్‌సీఎస్, ఐఏపీ ఖమ్మం పాట్స్‌తో ఖమ్మంలో ప్రపంచ థలసీమియా దినోత్సవం. గోప్యత కోసం పిల్లల ముఖాలు మసకబార్చాము.",
+  },
+  deskAlt: {
+    en: "Dr Pradeep Kumar Kurapati at his desk in Khammam.",
+    te: "ఖమ్మం ఆసుపత్రిలో తన డెస్క్ వద్ద డా. ప్రదీప్ కుమార్ కురపాటి.",
+  },
+  deskCaption: {
+    en: "Dr Pradeep Kumar Kurapati, who leads the hospital’s YUVAM, SRIKA, and blood-donation work in Khammam.",
+    te: "ఖమ్మంలో యువం, శ్రీక, రక్తదాన కార్యక్రమాలను నడిపిస్తున్న డా. ప్రదీప్ కుమార్ కురపాటి.",
+  },
+  yuvamAlt: {
+    en: "YUVAM International Youth Day poster featuring Dr Pradeep Kurapati and the pillars Educate, Empower, Inspire, and Unite.",
+    te: "డా. ప్రదీప్ కురపాటితో యువం అంతర్జాతీయ యువజన దినోత్సవ పోస్టర్.",
+  },
+  yuvamCaption: {
+    en: "YUVAM International Youth Day — youth guidance, education support, and blood drives across Khammam.",
+    te: "యువం అంతర్జాతీయ యువజన దినోత్సవం — ఖమ్మంలో యువత మార్గదర్శకత్వం, విద్యా తోడ్పాటు, రక్తదాన శిబిరాలు.",
+  },
+}
+
+const figures = [
+  { value: "10,000+", label: { en: "Lives reached", te: "చేరుకున్న ప్రజలు" } },
+  { value: "15+", label: { en: "Rural missions", te: "గ్రామీణ కార్యక్రమాలు" } },
+  { value: "20,000", label: { en: "Donated blood units", te: "రక్త యూనిట్ల దానం" } },
+]
+
 export function CommunityView() {
   const { lang } = useLang()
   return (
@@ -47,20 +81,83 @@ export function CommunityView() {
           te: "సేవ, చిత్తశుద్ధి, త్యాగం అని డా. ప్రదీప్ ఈ పనిని వర్ణించారు. కుటుంబాలకు ఇప్పటికే తెలిసింది యువం, అమ్మాయిల చదువు, రక్తదానం.",
         }}
       />
-      <div className="mx-auto mt-8 grid max-w-6xl gap-4 px-5 md:grid-cols-2">
-        {blocks.map((block) => (
-          <article key={block.title.en} className="rounded-[1.6rem] border border-border bg-card p-6">
-            <h2 className="font-heading text-3xl tracking-tight">{block.title[lang]}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{block.body[lang]}</p>
-          </article>
-        ))}
-      </div>
-      <p className="mx-auto mt-6 max-w-6xl px-5 text-sm text-muted-foreground">
-        {ui.published[lang]}{" "}
-        <a className="underline decoration-clay underline-offset-4" href={hospital.instagram} target="_blank" rel="noreferrer">
-          {hospital.instagramHandle}
-        </a>
-      </p>
+
+      <section className="mx-auto mt-8 grid max-w-6xl gap-5 px-5 lg:grid-cols-12">
+        <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-8">
+          <div className="relative aspect-[3/2] w-full flex-1 bg-muted">
+            <Image
+              src="/community/thalassemia-day.jpg"
+              alt={captions.thalassemiaAlt[lang]}
+              fill
+              sizes="(min-width: 1024px) 740px, calc(100vw - 40px)"
+              preload
+              fetchPriority="high"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
+            {captions.thalassemiaCaption[lang]}
+          </figcaption>
+        </figure>
+
+        <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-4">
+          <div className="relative aspect-square w-full flex-1 bg-muted lg:aspect-auto">
+            <Image
+              src="/community/dr-pradeep-desk.jpg"
+              alt={captions.deskAlt[lang]}
+              fill
+              sizes="(min-width: 1024px) 360px, calc(100vw - 40px)"
+              className="object-cover object-top"
+            />
+          </div>
+          <figcaption className="px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
+            {captions.deskCaption[lang]}
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="mx-auto mt-6 grid max-w-6xl items-stretch gap-5 px-5 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          <div className="grid flex-1 gap-4 sm:grid-cols-2">
+            {blocks.map((block) => (
+              <article key={block.title.en} className="rounded-[1.6rem] border border-border bg-card p-6">
+                <h2 className="font-heading text-3xl tracking-tight">{block.title[lang]}</h2>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{block.body[lang]}</p>
+              </article>
+            ))}
+          </div>
+          <div className="rounded-[1.6rem] bg-leaf p-6 text-cream">
+            <dl className="grid gap-5 sm:grid-cols-3">
+              {figures.map((fig) => (
+                <div key={fig.value}>
+                  <dt className="font-heading text-4xl tracking-tight">{fig.value}</dt>
+                  <dd className="mt-1 text-sm text-cream/80">{fig.label[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-xs text-cream/75">
+              {ui.published[lang]}{" "}
+              <a className="underline decoration-blush underline-offset-4" href={hospital.instagram} target="_blank" rel="noreferrer">
+                {hospital.instagramHandle}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-5">
+          <Image
+            src="/community/yuvam-youth-day.jpg"
+            alt={captions.yuvamAlt[lang]}
+            width={900}
+            height={1197}
+            sizes="(min-width: 1024px) 460px, calc(100vw - 40px)"
+            className="h-auto w-full"
+          />
+          <figcaption className="mt-auto px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
+            {captions.yuvamCaption[lang]}
+          </figcaption>
+        </figure>
+      </section>
     </div>
   )
 }
