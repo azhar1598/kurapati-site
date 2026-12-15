@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { slug } = await params
   const guide = getGuide(slug)
   if (!guide) return {}
-  return { title: guide.title.en, description: guide.lede.en }
+  return { title: guide.title.en, description: guide.lede.en, alternates: { canonical: `/parents/${slug}` } }
 }
 
 async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {

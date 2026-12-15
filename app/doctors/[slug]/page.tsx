@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { slug } = await params
   const doctor = getDoctor(slug)
   if (!doctor) return {}
-  return { title: doctor.name.en, description: doctor.focus.en }
+  return { title: doctor.name.en, description: doctor.focus.en, alternates: { canonical: `/doctors/${slug}` } }
 }
 
 async function DoctorPage({ params }: { params: Promise<{ slug: string }> }) {

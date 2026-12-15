@@ -172,8 +172,38 @@ html[lang="te"] * {
   letter-spacing: 0 !important;
 }
 
+.mobile-menu {
+  transition:
+    translate 200ms ease-in-out,
+    opacity 200ms ease-in-out,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+  translate: 2.5rem 0;
+  opacity: 0;
+}
+
+.mobile-menu[open] {
+  translate: 0 0;
+  opacity: 1;
+}
+
+@starting-style {
+  .mobile-menu[open] {
+    translate: 2.5rem 0;
+    opacity: 0;
+  }
+}
+
+.mobile-menu::backdrop {
+  background: rgb(0 0 0 / 0.1);
+  backdrop-filter: blur(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .mobile-menu {
+    transition: none;
   }
 }

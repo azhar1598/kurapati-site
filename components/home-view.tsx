@@ -62,6 +62,8 @@ export function HomeView() {
               <DoctorPhoto
                 doctor={doctors[0]}
                 alt={t(doctors[0].name)}
+                sizes="(min-width: 640px) 208px, 144px"
+                preload
                 className="size-36 shadow-2xl ring-4 ring-white sm:size-52"
               />
             </Link>
@@ -72,7 +74,7 @@ export function HomeView() {
                   href={`/doctors/${doctor.slug}`}
                   className="rounded-full focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <DoctorPhoto doctor={doctor} alt={t(doctor.name)} className="size-12 shadow-md ring-2 ring-white sm:size-14" />
+                  <DoctorPhoto doctor={doctor} alt={t(doctor.name)} sizes="56px" className="size-12 shadow-md ring-2 ring-white sm:size-14" />
                 </Link>
               ))}
             </div>
@@ -158,6 +160,7 @@ export function HomeView() {
             <DoctorPhoto
               doctor={doctors[0]}
               alt={t(doctors[0].name)}
+              sizes="(min-width: 640px) 192px, 144px"
               className="mt-4 size-36 shadow-xl ring-4 ring-white sm:size-48"
             />
           </div>

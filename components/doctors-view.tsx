@@ -48,7 +48,7 @@ export function DoctorsView() {
               href={`/doctors/${doctor.slug}`}
               className="rounded-[1.6rem] border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              <DoctorPhoto doctor={doctor} className="size-28 ring-4 ring-blush sm:size-32" />
+              <DoctorPhoto doctor={doctor} sizes="128px" className="size-28 ring-4 ring-blush sm:size-32" />
               <p className="mt-5 text-xs font-semibold text-primary">{doctor.degrees.join(" · ")}</p>
               <h2 className="mt-1 font-heading text-3xl tracking-tight">{doctor.name[lang]}</h2>
               <p className="mt-1 text-muted-foreground">{doctor.role[lang]}</p>

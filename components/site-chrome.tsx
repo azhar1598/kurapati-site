@@ -2,17 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu } from "lucide-react"
-import { Suspense, useState } from "react"
+import { Menu, X } from "lucide-react"
+import { Suspense, useRef } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { Logo } from "@/components/logo"
 import { hospital, nav, phones, ui } from "@/lib/content"
 import { useLang } from "@/lib/language"
@@ -71,7 +63,8 @@ function DesktopNav() {
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const { lang, toggle } = useLang()
-  const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLDialogElement>(null)
+  const closeMenu = () => menuRef.current?.close()
   const t = (copy: { en: string; te: string }) => copy[lang]
 
   return (
@@ -113,22 +106,39 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               >
                 {t(ui.call)}
               </a>
-              <Sheet open={open} onOpenChange={setOpen}>
-                <SheetTrigger
-                  render={<Button variant="outline" size="icon" className="lg:hidden" aria-label={t(ui.menu)} />}
-                >
-                  <Menu />
-                </SheetTrigger>
-                <SheetContent side="right" className="bg-cream">
-                  <SheetHeader>
-                    <SheetTitle className="font-heading text-2xl">Kurapati</SheetTitle>
-                    <SheetDescription>{t(ui.addressShort)}</SheetDescription>
-                  </SheetHeader>
+              <Button
+                variant="outline"
+                size="icon"
+                className="lg:hidden"
+                aria-label={t(ui.menu)}
+                aria-haspopup="dialog"
+                onClick={() => menuRef.current?.showModal()}
+              >
+                <Menu />
+              </Button>
+              <dialog
+                ref={menuRef}
+                aria-labelledby="mobile-menu-title"
+                onClick={(event) => {
+                  if (event.target === event.currentTarget) closeMenu()
+                }}
+                className="mobile-menu fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-3/4 max-w-sm border-l border-border bg-cream p-0 text-sm text-foreground shadow-lg"
+              >
+                <div className="flex h-full flex-col gap-4">
+                  <div className="flex items-start justify-between gap-3 p-4">
+                    <div>
+                      <h2 id="mobile-menu-title" className="font-heading text-2xl">Kurapati</h2>
+                      <p className="mt-0.5 text-sm text-muted-foreground">{t(ui.addressShort)}</p>
+                    </div>
+                    <Button variant="ghost" size="icon-sm" onClick={closeMenu} aria-label={t(ui.close)}>
+                      <X />
+                    </Button>
+                  </div>
                   <Suspense fallback={null}>
-                    <MobileNav onNavigate={() => setOpen(false)} />
+                    <MobileNav onNavigate={closeMenu} />
                   </Suspense>
-                </SheetContent>
-              </Sheet>
+                </div>
+              </dialog>
             </div>
           </div>
         </header>

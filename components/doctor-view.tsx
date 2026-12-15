@@ -16,7 +16,7 @@ export function DoctorView({ doctor }: { doctor: Doctor }) {
       </Link>
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <DoctorPhoto doctor={doctor} alt={doctor.name[lang]} className="size-40 sm:size-48" />
+          <DoctorPhoto doctor={doctor} alt={doctor.name[lang]} sizes="(min-width: 640px) 192px, 160px" preload className="size-40 sm:size-48" />
         </div>
         <div className="lg:col-span-8">
           {doctor.degrees.length > 0 ? <p className="text-sm font-semibold text-primary">{doctor.degrees.join(" · ")}</p> : null}
