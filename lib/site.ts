@@ -1,7 +1,7 @@
 import { doctors, phones, hospital } from "@/lib/content"
 
 /** Set SITE_URL when the site moves to the hospital's own domain. */
-export const siteUrl = (process.env.SITE_URL ?? "https://wyra-road.apps.grok.bot").replace(/\/$/, "")
+export const siteUrl = (process.env.SITE_URL ?? "https://kurapati.apps.grok.bot").replace(/\/$/, "")
 
 export const siteName = "Kurapati Children’s & Multispeciality Hospital"
 
