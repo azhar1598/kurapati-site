@@ -23,6 +23,7 @@ export function DoctorPhoto({
       width={640}
       height={640}
       sizes={sizes}
+      unoptimized
       preload={preload}
       fetchPriority={preload ? "high" : undefined}
       className={cn("aspect-square rounded-full object-cover", className)}

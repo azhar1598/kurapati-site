@@ -2,11 +2,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { DoctorView } from "@/components/doctor-view"
-import { doctors, getDoctor } from "@/lib/content"
-
-export function generateStaticParams() {
-  return doctors.map((doctor) => ({ slug: doctor.slug }))
-}
+import { getDoctor } from "@/lib/content"
 
 export async function generateMetadata({
   params,

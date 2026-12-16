@@ -86,10 +86,11 @@ export function CommunityView() {
         <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-8">
           <div className="relative aspect-[3/2] w-full flex-1 bg-muted">
             <Image
-              src="/community/thalassemia-day.jpg"
+              src="/api/media/community/thalassemia-day.jpg"
               alt={captions.thalassemiaAlt[lang]}
               fill
               sizes="(min-width: 1024px) 740px, calc(100vw - 40px)"
+              unoptimized
               preload
               fetchPriority="high"
               className="object-cover"
@@ -103,10 +104,11 @@ export function CommunityView() {
         <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-4">
           <div className="relative aspect-square w-full flex-1 bg-muted lg:aspect-auto">
             <Image
-              src="/community/dr-pradeep-desk.jpg"
+              src="/api/media/community/dr-pradeep-desk.jpg"
               alt={captions.deskAlt[lang]}
               fill
               sizes="(min-width: 1024px) 360px, calc(100vw - 40px)"
+              unoptimized
               className="object-cover object-top"
             />
           </div>
@@ -146,11 +148,12 @@ export function CommunityView() {
 
         <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-5">
           <Image
-            src="/community/yuvam-youth-day.jpg"
+            src="/api/media/community/yuvam-youth-day.jpg"
             alt={captions.yuvamAlt[lang]}
             width={900}
             height={1197}
             sizes="(min-width: 1024px) 460px, calc(100vw - 40px)"
+            unoptimized
             className="h-auto w-full"
           />
           <figcaption className="mt-auto px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">

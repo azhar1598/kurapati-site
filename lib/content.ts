@@ -267,7 +267,7 @@ export type Doctor = {
 export const doctors: Doctor[] = [
   {
     slug: "pradeep-kumar-kurapati",
-    photo: "/doctors/pradeep.jpg",
+    photo: "/api/media/doctors/pradeep.jpg",
     initials: "PK",
     tone: "leaf",
     group: "children",
@@ -298,7 +298,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "brahma-kumar",
-    photo: "/doctors/brahma.jpg",
+    photo: "/api/media/doctors/brahma.jpg",
     initials: "BK",
     tone: "clay",
     group: "children",
@@ -320,7 +320,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "bhaskar-reddy",
-    photo: "/doctors/bhaskar.jpg",
+    photo: "/api/media/doctors/bhaskar.jpg",
     initials: "BR",
     tone: "ink",
     group: "children",
@@ -342,7 +342,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "anil-kumar",
-    photo: "/doctors/anil.jpg",
+    photo: "/api/media/doctors/anil.jpg",
     initials: "AK",
     tone: "ink",
     group: "surgery",
@@ -364,7 +364,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "sadhan-siddarth",
-    photo: "/doctors/sadhan.jpg",
+    photo: "/api/media/doctors/sadhan.jpg",
     initials: "SS",
     tone: "leaf",
     group: "adults",
@@ -386,7 +386,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "muzeeb-afzal",
-    photo: "/doctors/muzeeb.jpg",
+    photo: "/api/media/doctors/muzeeb.jpg",
     initials: "MA",
     tone: "clay",
     group: "adults",
@@ -408,7 +408,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "ravindar",
-    photo: "/doctors/ravindar.jpg",
+    photo: "/api/media/doctors/ravindar.jpg",
     initials: "R",
     tone: "ink",
     group: "surgery",
@@ -430,7 +430,7 @@ export const doctors: Doctor[] = [
   },
   {
     slug: "katragadda-prasanthi",
-    photo: "/doctors/prasanthi.jpg",
+    photo: "/api/media/doctors/prasanthi.jpg",
     initials: "KP",
     tone: "clay",
     group: "adults",

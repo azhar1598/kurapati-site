@@ -2,11 +2,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { GuideView } from "@/components/parents-view"
-import { getGuide, guides } from "@/lib/content"
-
-export function generateStaticParams() {
-  return guides.map((guide) => ({ slug: guide.slug }))
-}
+import { getGuide } from "@/lib/content"
 
 export async function generateMetadata({
   params,
