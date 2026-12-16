@@ -4,8 +4,11 @@ export const SESSION_TTL_SECONDS = 60 * 60 * 24
 const encoder = new TextEncoder()
 
 function getConfiguredSecret(): string | null {
-  const value = process.env.ACCESS_PASSWORD?.trim()
-  return value && value.length > 0 ? value : null
+  const raw = process.env.ACCESS_PASSWORD?.trim().replace(/^["']|["']$/g, "").trim()
+  if (!raw) return null
+  const match = raw.match(/(?:^|\/)open\/([^/?#]+)/i)
+  const token = (match ? match[1] : raw).replace(/^\/+|\/+$/g, "").trim()
+  return token.length > 0 ? token : null
 }
 
 async function hmacHex(keyText: string, message: string): Promise<string> {
