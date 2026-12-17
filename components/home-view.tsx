@@ -26,8 +26,6 @@ import { useLang } from "@/lib/language"
 import { cn } from "@/lib/utils"
 
 const vars = (values: Record<string, string>) => values as CSSProperties
-const orbit = (dur: string) =>
-  ({ transformBox: "view-box", transformOrigin: "200px 200px", "--dur": dur }) as CSSProperties
 
 const statIcons = [Hospital, Stethoscope, Users, Clock]
 
@@ -100,21 +98,22 @@ export function HomeView() {
           style={vars({ "--aurora": "rgb(204 104 164 / 0.38)", "--dur": "6s" })}
           aria-hidden="true"
         />
-        <svg viewBox="0 0 400 400" className="enter-fade absolute inset-0 size-full" aria-hidden="true">
-          <g className="anim-spin" style={orbit("90s")}>
+        {/* Each ring is its own element so the browser can spin it without repainting. */}
+        <div className="enter-fade absolute inset-0" aria-hidden="true">
+          <svg viewBox="0 0 400 400" className="anim-spin absolute inset-0 size-full" style={vars({ "--dur": "90s" })}>
             <circle cx="200" cy="200" r="190" fill="none" stroke="#6c30cc" strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="2 12" strokeLinecap="round" />
             <circle cx="200" cy="10" r="6" fill="#cc68a4" />
             <circle cx="390" cy="200" r="4" fill="#6c30cc" />
             <circle cx="66" cy="334" r="5" fill="#ffc56b" />
-          </g>
-          <g className="anim-spin-reverse" style={orbit("70s")}>
+          </svg>
+          <svg viewBox="0 0 400 400" className="anim-spin-reverse absolute inset-0 size-full" style={vars({ "--dur": "70s" })}>
             <circle cx="200" cy="200" r="150" fill="none" stroke="#cc68a4" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="18 10" />
             <circle cx="50" cy="200" r="5" fill="#6c30cc" />
             <circle cx="306" cy="306" r="4" fill="#cc68a4" />
-          </g>
-        </svg>
+          </svg>
+        </div>
 
-        <div className="enter-zoom absolute inset-[24%]">
+        <div className="enter-pop absolute inset-[24%]">
           <span className="halo absolute -inset-1.5 rounded-full" aria-hidden="true" />
           <Link href={`/doctors/${founder.slug}`} className={cn("relative block size-full rounded-full", focusRing)}>
             <DoctorPhoto
@@ -385,20 +384,13 @@ export function HomeView() {
           <Reveal variant="left" className="lg:col-span-5">
             <div className="relative mx-auto size-64 sm:size-80">
               <div className="anim-morph absolute inset-0 bg-linear-to-br from-primary/30 via-pink/35 to-sun/40" aria-hidden="true" />
-              <svg viewBox="0 0 400 400" className="absolute -inset-4 size-[calc(100%+2rem)]" aria-hidden="true">
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="192"
-                  fill="none"
-                  stroke="#6c30cc"
-                  strokeOpacity="0.35"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 11"
-                  strokeLinecap="round"
-                  className="anim-spin"
-                  style={orbit("80s")}
-                />
+              <svg
+                viewBox="0 0 400 400"
+                className="anim-spin absolute -inset-4 size-[calc(100%+2rem)]"
+                style={vars({ "--dur": "80s" })}
+                aria-hidden="true"
+              >
+                <circle cx="200" cy="200" r="192" fill="none" stroke="#6c30cc" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="3 11" strokeLinecap="round" />
               </svg>
               <DoctorPhoto
                 doctor={founder}

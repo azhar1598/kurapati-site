@@ -237,6 +237,12 @@ html[lang="te"] * {
   }
 }
 
+@keyframes enter-pop {
+  from {
+    scale: 0.9;
+  }
+}
+
 @keyframes enter-fade {
   from {
     opacity: 0;
@@ -271,13 +277,6 @@ html[lang="te"] * {
   66% {
     translate: -5% 4%;
     scale: 0.95;
-  }
-}
-
-@keyframes morph {
-  50% {
-    border-radius: 58% 42% 44% 56% / 52% 60% 40% 48%;
-    rotate: 8deg;
   }
 }
 
@@ -369,12 +368,6 @@ html[lang="te"] * {
   }
 }
 
-@keyframes gradient-pan {
-  to {
-    background-position: 200% 50%;
-  }
-}
-
 @keyframes rise-fade {
   0% {
     translate: 0 0;
@@ -440,6 +433,11 @@ html[lang="te"] * {
   animation-delay: var(--d, 0ms);
 }
 
+/* For the largest photo above the fold: it scales in but never starts invisible. */
+.enter-pop {
+  animation: enter-pop 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
 .enter-fade {
   animation: enter-fade 1.2s ease-out backwards;
   animation-delay: var(--d, 0ms);
@@ -459,9 +457,10 @@ html[lang="te"] * {
   animation: drift var(--dur, 22s) ease-in-out var(--d, 0s) infinite;
 }
 
+/* An uneven blob turning slowly reads as a shape that keeps changing, and costs no repaint. */
 .anim-morph {
   border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%;
-  animation: morph var(--dur, 14s) ease-in-out var(--d, 0s) infinite;
+  animation: spin var(--dur, 26s) linear infinite;
 }
 
 .anim-spin {
@@ -532,13 +531,11 @@ html[lang="te"] * {
 }
 
 .text-gradient {
-  background-image: linear-gradient(100deg, #6c30cc 0%, #b8479a 45%, #6c30cc 100%);
-  background-size: 200% auto;
+  background-image: linear-gradient(100deg, #6c30cc 0%, #b8479a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: gradient-pan 7s linear infinite;
 }
 
 .accent-word {
