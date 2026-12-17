@@ -1,6 +1,8 @@
 "use client"
 
-import { FormEvent, useEffect, useState } from "react"
+import { FormEvent, useEffect, useState, type CSSProperties } from "react"
+import { ArrowRight, PhoneCall, TriangleAlert } from "lucide-react"
+import { CalendarScene } from "@/components/illustrations"
 import { buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -85,8 +87,23 @@ export function AppointmentView() {
       .filter(Boolean)
       .join("\n")
     return (
-      <div className="mx-auto max-w-xl px-5 py-16 pb-24">
-        <p className="text-xs tracking-[0.18em] text-clay uppercase">{done.ref}</p>
+      <div className="enter mx-auto max-w-xl px-5 py-14 pb-24">
+        <svg viewBox="0 0 80 80" className="size-20" aria-hidden="true">
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#cc68a4" strokeWidth="2" className="anim-pulse-ring" />
+          <circle cx="40" cy="40" r="30" fill="#6c30cc" />
+          <path
+            d="M27 41 l9 9 l18 -19"
+            pathLength={1}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="anim-draw"
+            style={{ "--d": "0.35s", "--dur": "0.7s" } as CSSProperties}
+          />
+        </svg>
+        <p className="mt-6 text-xs font-semibold tracking-[0.18em] text-clay uppercase">{done.ref}</p>
         <h1 className="mt-3 font-heading text-5xl tracking-tight">{te ? "ఈ తెర మీద మాత్రమే." : "On this screen only."}</h1>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           {te
@@ -104,7 +121,11 @@ export function AppointmentView() {
           ) : null}
         </dl>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={`tel:${phones.emergency.tel}`} className={cn(buttonVariants(), "h-11 rounded-full px-5")}>
+          <a
+            href={`tel:${phones.emergency.tel}`}
+            className={cn(buttonVariants(), "btn-shine h-11 gap-2 rounded-full bg-linear-to-r from-primary to-clay px-5 shadow-md shadow-primary/25")}
+          >
+            <PhoneCall className="ring-wiggle" aria-hidden="true" />
             {te ? "ఇప్పుడు కాల్ చేయండి" : "Call now"}
           </a>
           <a
@@ -132,12 +153,21 @@ export function AppointmentView() {
           en: "This is for a planned OPD visit. If your child is struggling now, call casualty. There is no fee, and nothing is sent until you choose WhatsApp on the next screen.",
           te: "ఇది ముందుగా ప్లాన్ చేసిన ఓపీడీ సందర్శన కోసం. పిల్లవాడు ఇప్పుడు ఇబ్బంది పడుతుంటే క్యాజువాలిటీకి కాల్ చేయండి. ఫీజు లేదు. తర్వాతి తెరలో మీరు వాట్సాప్ ఎంచుకునే వరకు అభ్యర్థన పంపదు.",
         }}
+        art={<CalendarScene className="w-full" />}
       />
-      <form onSubmit={onSubmit} className="mx-auto mt-8 grid max-w-xl gap-5 px-5" noValidate>
-        <div className="rounded-2xl bg-blush px-4 py-3 text-sm leading-relaxed">
-          {te
-            ? "అత్యవసరమైతే ఈ ఫారం వదిలేసి +91 92914 16573కు కాల్ చేయండి."
-            : "If this is an emergency, leave this form and call +91 92914 16573."}
+      <form
+        onSubmit={onSubmit}
+        className="enter mx-auto mt-6 grid max-w-xl gap-5 px-5 sm:rounded-[1.8rem] sm:border sm:border-border sm:bg-card/80 sm:p-8 sm:shadow-xl sm:shadow-primary/10"
+        style={{ "--d": "500ms" } as CSSProperties}
+        noValidate
+      >
+        <div className="flex items-start gap-3 rounded-2xl bg-blush px-4 py-3 text-sm leading-relaxed">
+          <TriangleAlert className="mt-0.5 size-[1.15rem] shrink-0 text-clay" aria-hidden="true" />
+          <span>
+            {te
+              ? "అత్యవసరమైతే ఈ ఫారం వదిలేసి +91 92914 16573కు కాల్ చేయండి."
+              : "If this is an emergency, leave this form and call +91 92914 16573."}
+          </span>
         </div>
         <div className="grid gap-2">
           <Label htmlFor="name">{te ? "మీ పేరు" : "Your name"}</Label>
@@ -196,8 +226,15 @@ export function AppointmentView() {
           <Label htmlFor="note">{te ? "ఏం జరుగుతోంది (ఐచ్ఛికం)" : "What is going on (optional)"}</Label>
           <Textarea id="note" name="note" maxLength={400} className="min-h-28 rounded-xl bg-card text-base" />
         </div>
-        <button type="submit" className={cn(buttonVariants(), "h-12 rounded-full text-base")}>
+        <button
+          type="submit"
+          className={cn(
+            buttonVariants(),
+            "btn-shine h-12 gap-2 rounded-full bg-linear-to-r from-primary to-clay text-base shadow-lg shadow-primary/30 hover:-translate-y-0.5",
+          )}
+        >
           {te ? "అభ్యర్థన చూపించు" : "Show the request"}
+          <ArrowRight className="transition-transform group-hover/button:translate-x-1" aria-hidden="true" />
         </button>
         <noscript>
           <p>{te ? "కాల్ చేయండి" : "Call"} {phones.emergency.display}.</p>

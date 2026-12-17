@@ -56,6 +56,8 @@ export const home = {
     en: "A place where care becomes a family.",
     te: "శ్రద్ధ కుటుంబమయ్యే చోటు.",
   },
+  /** The one word of the title that carries the gradient and the drawn underline. */
+  titleAccent: { en: "family", te: "కుటుంబమయ్యే" },
   lede: {
     en: "Kurapati Children’s & Multispeciality Hospital, on Wyra Road. Neonatology, a casualty that does not close, and the doctors Khammam families already ask for by name.",
     te: "వైరా రోడ్డులో కురపాటి చిల్డ్రన్స్ & మల్టీస్పెషాలిటీ హాస్పిటల్. నవజాత శిశు సంరక్షణ, రాత్రంతా తెరిచి ఉండే క్యాజువాలిటీ, ఖమ్మం కుటుంబాలు పేరు చెప్పి అడిగే వైద్యులు.",

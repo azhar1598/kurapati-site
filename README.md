@@ -18,6 +18,19 @@ npm run build
 npm start
 ```
 
+The site is a private preview. Set `ACCESS_PASSWORD` to a code of your choice and open `/open/<that code>` once; every other entry shows the locked screen.
+
+```bash
+ACCESS_PASSWORD=choose-a-code npm run dev
+# then open http://127.0.0.1:3947/open/choose-a-code
+```
+
+## Motion and illustrations
+
+The scenes (the bear with balloons, the night house, the church-and-hospital map, the community heart, the monitor, the calendar) are inline SVG in `components/illustrations.tsx`, drawn in the logo colours. Motion is CSS only, in `app/globals.css`: there is no animation library. `components/motion.tsx` holds the three small helpers that need script: scroll reveals, counting figures, and the pointer sheen on cards.
+
+Everything is visible without script, and `prefers-reduced-motion` turns the movement off.
+
 ## What is deliberately unfinished
 
 Doctor headshots are cropped from the hospital’s department posters. Sunday hours, the gate PIN, Dr Ravindar’s full name, and a WhatsApp number the desk actually reads are still open. The wordmark still needs the master file. The proposal page lists those questions. The visit form keeps nothing: it shows the request on screen, and WhatsApp opens only if someone chooses it.

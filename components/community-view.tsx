@@ -1,12 +1,16 @@
 "use client"
 
 import Image from "next/image"
+import { ArrowUpRight, Droplet, GraduationCap, HandHeart, Tent } from "lucide-react"
+import { CommunityScene } from "@/components/illustrations"
+import { CountUp, Reveal } from "@/components/motion"
 import { PageIntro } from "@/components/page-intro"
 import { hospital, ui } from "@/lib/content"
 import { useLang } from "@/lib/language"
 
 const blocks = [
   {
+    icon: HandHeart,
     title: { en: "YUVAM", te: "యువం" },
     body: {
       en: "Dr Pradeep presides over YUVAM. Families know it for youth guidance and blood donation.",
@@ -14,6 +18,7 @@ const blocks = [
     },
   },
   {
+    icon: GraduationCap,
     title: { en: "SRIKA", te: "శ్రీక" },
     body: {
       en: "SRIKA supports the education of girls from families with little money, including sponsorship through higher study.",
@@ -21,6 +26,7 @@ const blocks = [
     },
   },
   {
+    icon: Droplet,
     title: { en: "Blood donation", te: "రక్తదానం" },
     body: {
       en: "Through blood donation and YUVAM the hospital counts 10,000+ lives reached, 15+ rural missions, and 20,000 donated units. Thalassemia is part of why this work started: a child lost during Dr Pradeep’s training.",
@@ -28,6 +34,7 @@ const blocks = [
     },
   },
   {
+    icon: Tent,
     title: { en: "Camps", te: "శిబిరాలు" },
     body: {
       en: "The hospital runs monthly free check-ups and medical guidance in villages beyond the building. Call the desk for the next date.",
@@ -80,11 +87,12 @@ export function CommunityView() {
           en: "Service, sincerity, and sacrifice is how Dr Pradeep has described the work. Families already know YUVAM, girls’ education, and blood donation.",
           te: "సేవ, చిత్తశుద్ధి, త్యాగం అని డా. ప్రదీప్ ఈ పనిని వర్ణించారు. కుటుంబాలకు ఇప్పటికే తెలిసింది యువం, అమ్మాయిల చదువు, రక్తదానం.",
         }}
+        art={<CommunityScene className="w-full" />}
       />
 
-      <section className="mx-auto mt-8 grid max-w-6xl gap-5 px-5 lg:grid-cols-12">
-        <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-8">
-          <div className="relative aspect-[3/2] w-full flex-1 bg-muted">
+      <section className="mx-auto mt-6 grid max-w-6xl gap-5 px-5 lg:grid-cols-12">
+        <Reveal as="figure" variant="left" className="group flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card shadow-sm transition duration-300 hover:shadow-xl hover:shadow-primary/10 lg:col-span-8">
+          <div className="relative aspect-[3/2] w-full flex-1 overflow-hidden bg-muted">
             <Image
               src="/api/media/community/thalassemia-day.jpg"
               alt={captions.thalassemiaAlt[lang]}
@@ -93,60 +101,81 @@ export function CommunityView() {
               unoptimized
               preload
               fetchPriority="high"
-              className="object-cover"
+              className="object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           </div>
           <figcaption className="px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
             {captions.thalassemiaCaption[lang]}
           </figcaption>
-        </figure>
+        </Reveal>
 
-        <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-4">
-          <div className="relative aspect-square w-full flex-1 bg-muted lg:aspect-auto">
+        <Reveal as="figure" variant="right" className="group flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card shadow-sm transition duration-300 hover:shadow-xl hover:shadow-primary/10 lg:col-span-4">
+          <div className="relative aspect-square w-full flex-1 overflow-hidden bg-muted lg:aspect-auto">
             <Image
               src="/api/media/community/dr-pradeep-desk.jpg"
               alt={captions.deskAlt[lang]}
               fill
               sizes="(min-width: 1024px) 360px, calc(100vw - 40px)"
               unoptimized
-              className="object-cover object-top"
+              className="object-cover object-top transition duration-700 group-hover:scale-[1.03]"
             />
           </div>
           <figcaption className="px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
             {captions.deskCaption[lang]}
           </figcaption>
-        </figure>
+        </Reveal>
       </section>
 
       <section className="mx-auto mt-6 grid max-w-6xl items-stretch gap-5 px-5 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-7">
           <div className="grid flex-1 gap-4 sm:grid-cols-2">
-            {blocks.map((block) => (
-              <article key={block.title.en} className="rounded-[1.6rem] border border-border bg-card p-6">
-                <h2 className="font-heading text-3xl tracking-tight">{block.title[lang]}</h2>
+            {blocks.map((block, index) => (
+              <Reveal
+                as="article"
+                key={block.title.en}
+                delay={(index % 2) * 110}
+                className="card-glow group rounded-[1.6rem] border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
+              >
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-blush to-[#eadcff] text-primary transition duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:from-primary group-hover:to-clay group-hover:text-white">
+                  <block.icon className="size-6" aria-hidden="true" />
+                </span>
+                <h2 className="mt-4 font-heading text-3xl tracking-tight">{block.title[lang]}</h2>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{block.body[lang]}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
-          <div className="rounded-[1.6rem] bg-leaf p-6 text-cream">
-            <dl className="grid gap-5 sm:grid-cols-3">
+          <Reveal className="relative overflow-hidden rounded-[1.6rem] bg-linear-to-br from-leaf via-[#5a22b0] to-[#7b2f8f] p-6 text-cream shadow-xl shadow-leaf/25">
+            <div
+              className="aurora anim-drift -top-24 -right-16 size-64"
+              style={{ "--aurora": "rgb(229 140 196 / 0.4)", "--dur": "16s" } as React.CSSProperties}
+              aria-hidden="true"
+            />
+            <dl className="relative grid gap-5 sm:grid-cols-3">
               {figures.map((fig) => (
                 <div key={fig.value}>
-                  <dt className="font-heading text-4xl tracking-tight">{fig.value}</dt>
-                  <dd className="mt-1 text-sm text-cream/80">{fig.label[lang]}</dd>
+                  <dt className="font-heading text-4xl tracking-tight">
+                    <CountUp value={fig.value} />
+                  </dt>
+                  <dd className="mt-1 text-sm text-cream/85">{fig.label[lang]}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-xs text-cream/75">
+            <p className="relative mt-4 text-xs text-cream/80">
               {ui.published[lang]}{" "}
-              <a className="underline decoration-blush underline-offset-4" href={hospital.instagram} target="_blank" rel="noreferrer">
+              <a
+                className="inline-flex items-center gap-0.5 underline decoration-blush underline-offset-4"
+                href={hospital.instagram}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {hospital.instagramHandle}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </p>
-          </div>
+          </Reveal>
         </div>
 
-        <figure className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card lg:col-span-5">
+        <Reveal as="figure" variant="right" className="flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card shadow-sm transition duration-300 hover:shadow-xl hover:shadow-primary/10 lg:col-span-5">
           <Image
             src="/api/media/community/yuvam-youth-day.jpg"
             alt={captions.yuvamAlt[lang]}
@@ -159,7 +188,7 @@ export function CommunityView() {
           <figcaption className="mt-auto px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
             {captions.yuvamCaption[lang]}
           </figcaption>
-        </figure>
+        </Reveal>
       </section>
     </div>
   )

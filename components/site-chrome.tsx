@@ -2,10 +2,11 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, Menu, PhoneCall, X } from "lucide-react"
 import { Suspense, useRef } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Logo } from "@/components/logo"
+import { PointerGlow } from "@/components/motion"
 import { hospital, nav, phones, ui } from "@/lib/content"
 import { useLang } from "@/lib/language"
 import { cn } from "@/lib/utils"
@@ -49,9 +50,10 @@ function DesktopNav() {
         <Link
           key={item.href}
           href={item.href}
+          aria-current={pathname === item.href ? "page" : undefined}
           className={cn(
-            "rounded-md px-1 py-1 text-sm text-foreground/80 hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
-            pathname === item.href && "font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-8",
+            "nav-link rounded-md px-1 py-1 text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+            pathname === item.href && "font-semibold text-foreground",
           )}
         >
           {t(item.label)}
@@ -84,7 +86,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </div>
-        <header className="border-b border-border/80 bg-cream/95 backdrop-blur-md">
+        <header className="relative border-b border-border/80 bg-cream/85 backdrop-blur-xl">
+          <span className="scroll-progress" aria-hidden="true" />
           <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-5 sm:py-3">
             <Link
               href="/"
@@ -102,8 +105,12 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               </Button>
               <a
                 href={`tel:${phones.emergency.tel}`}
-                className={cn(buttonVariants({ size: "sm" }), "hidden h-9 px-3 sm:inline-flex")}
+                className={cn(
+                  buttonVariants({ size: "sm" }),
+                  "btn-shine hidden h-9 gap-1.5 bg-linear-to-r from-primary to-clay px-3.5 shadow-md shadow-primary/25 sm:inline-flex",
+                )}
               >
+                <PhoneCall className="ring-wiggle" aria-hidden="true" />
                 {t(ui.call)}
               </a>
               <Button
@@ -143,18 +150,29 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           </div>
         </header>
       </div>
+      <PointerGlow />
       <main id="content" className="flex-1">
         {children}
       </main>
-      <footer className="border-t border-border bg-card text-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-32 md:grid-cols-4 md:pb-14">
+      <footer className="relative overflow-hidden bg-card text-foreground">
+        <div className="h-1 bg-linear-to-r from-primary via-pink to-sun" aria-hidden="true" />
+        <div
+          className="aurora -right-40 -bottom-56 size-[30rem]"
+          style={{ "--aurora": "rgb(204 104 164 / 0.16)" } as React.CSSProperties}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-32 md:grid-cols-4 md:pb-14">
           <div className="md:col-span-2">
             <Logo large />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(ui.addressShort)}</p>
+            <p className="mt-4 flex max-w-sm items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden="true" />
+              {t(ui.addressShort)}
+            </p>
             <p className="mt-3 text-sm text-muted-foreground">{t(ui.hours)}</p>
           </div>
           <div className="space-y-2 text-sm">
-            <a className="block hover:underline" href={`tel:${phones.emergency.tel}`}>
+            <a className="flex items-center gap-2 font-medium hover:underline" href={`tel:${phones.emergency.tel}`}>
+              <PhoneCall className="size-4 text-clay" aria-hidden="true" />
               {phones.emergency.display}
             </a>
             <a className="block text-muted-foreground hover:underline" href={`tel:${phones.desk.tel}`}>
@@ -163,13 +181,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <a className="block text-muted-foreground hover:underline" href={`tel:${phones.landline.tel}`}>
               {phones.landline.display}
             </a>
-            <a className="block text-muted-foreground hover:underline" href={`mailto:${hospital.email}`}>
+            <a className="flex items-center gap-2 text-muted-foreground hover:underline" href={`mailto:${hospital.email}`}>
+              <Mail className="size-4 text-clay" aria-hidden="true" />
               {hospital.email}
             </a>
           </div>
           <div className="space-y-2 text-sm">
-            <a className="block hover:underline" href={hospital.instagram} target="_blank" rel="noreferrer">
+            <a className="group flex items-center gap-1 hover:underline" href={hospital.instagram} target="_blank" rel="noreferrer">
               {hospital.instagramHandle}
+              <ArrowUpRight className="size-3.5 text-clay transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
             <a className="block text-muted-foreground hover:underline" href={hospital.facebook} target="_blank" rel="noreferrer">
               Facebook
@@ -182,7 +202,11 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </footer>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-cream/95 p-3 backdrop-blur md:hidden">
         <div className="grid grid-cols-2 gap-2">
-          <a href={`tel:${phones.emergency.tel}`} className={cn(buttonVariants(), "h-11")}>
+          <a
+            href={`tel:${phones.emergency.tel}`}
+            className={cn(buttonVariants(), "h-11 gap-2 bg-linear-to-r from-primary to-clay shadow-md shadow-primary/25")}
+          >
+            <PhoneCall aria-hidden="true" />
             {t(ui.call)}
           </a>
           <Link href="/appointment" className={cn(buttonVariants({ variant: "outline" }), "h-11 bg-card")}>
