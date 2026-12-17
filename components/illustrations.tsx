@@ -1,5 +1,8 @@
+"use client"
+
 import { useId, type CSSProperties, type ReactNode } from "react"
 import { Droplet, GraduationCap, HandHeart } from "lucide-react"
+import { useScene } from "@/components/motion"
 import { cn } from "@/lib/utils"
 
 /* Hand-drawn scenes in the logo's purple and pink. All decorative: aria-hidden,
@@ -68,9 +71,10 @@ type SceneProps = { className?: string }
 
 /** A bear with balloons, for the pediatrics card. Drawn for a dark background. */
 export function KidsScene({ className }: SceneProps) {
+  const scene = useScene<SVGSVGElement>()
   const paw = { x: 170, y: 170 }
   return (
-    <svg viewBox="0 0 340 220" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 340 220" className={className} aria-hidden="true">
       <g className="anim-sway" style={pivot(paw.x, paw.y, { "--sway": "-4deg", "--dur": "6.5s" })}>
         <path d="M170 170 C178 150 190 140 196 124" stroke={BLUSH} strokeOpacity="0.55" strokeWidth="1.5" fill="none" />
         <ellipse cx="196" cy="96" rx="21" ry="26" fill={SUN} />
@@ -122,8 +126,9 @@ export function KidsScene({ className }: SceneProps) {
 
 /** A lit window under a crescent moon, for the parent notes. */
 export function NightScene({ className }: SceneProps) {
+  const scene = useScene<SVGSVGElement>()
   return (
-    <svg viewBox="0 0 360 260" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 360 260" className={className} aria-hidden="true">
       <path
         d="M52 150 C40 80 110 26 190 30 C270 34 332 84 322 156 C314 214 256 246 180 244 C104 242 62 208 52 150Z"
         fill="#efe3fb"
@@ -170,8 +175,9 @@ export function NightScene({ className }: SceneProps) {
 
 /** The landmark the address depends on: the hospital faces RCM Church, not the petrol bunk. */
 export function MapScene({ className, church, hospital }: SceneProps & { church: string; hospital: string }) {
+  const scene = useScene<SVGSVGElement>()
   return (
-    <svg viewBox="0 0 420 280" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 420 280" className={className} aria-hidden="true">
       <rect width="420" height="280" rx="28" fill="#f3e9fa" />
       <path d="M0 60 H420 M0 220 H420 M70 0 V280 M210 0 V280 M350 0 V280" stroke="#e8dbf6" strokeWidth="1.5" />
       <circle cx="44" cy="232" r="30" fill={LILAC} />
@@ -268,10 +274,11 @@ function Badge({ x, y, delay, children }: { x: number; y: number; delay: string;
 
 /** Blood donation, girls' education, and youth work around one heart. */
 export function CommunityScene({ className }: SceneProps) {
+  const scene = useScene<SVGSVGElement>()
   const gradient = useId()
   const icon = { x: -11, y: -11, width: 22, height: 22, strokeWidth: 2.2 }
   return (
-    <svg viewBox="0 0 360 280" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 360 280" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={PURPLE} />
@@ -321,9 +328,10 @@ export function CommunityScene({ className }: SceneProps) {
 
 /** A bedside monitor and a stethoscope, for the care page. */
 export function CareScene({ className }: SceneProps) {
+  const scene = useScene<SVGSVGElement>()
   const trace = "M88 152 H126 l8 -10 l8 10 h16 l9 -36 l13 62 l11 -40 l7 14 H272"
   return (
-    <svg viewBox="0 0 360 260" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 360 260" className={className} aria-hidden="true">
       <path
         d="M46 140 C40 72 110 24 190 30 C262 36 326 84 320 150 C314 212 254 244 178 240 C106 236 52 200 46 140Z"
         fill="#efe3fb"
@@ -371,9 +379,10 @@ export function CareScene({ className }: SceneProps) {
 
 /** An OPD week, Monday to Saturday, with one day ticked. */
 export function CalendarScene({ className }: SceneProps) {
+  const scene = useScene<SVGSVGElement>()
   const cells = Array.from({ length: 28 }, (_, index) => ({ col: index % 7, row: Math.floor(index / 7) }))
   return (
-    <svg viewBox="0 0 360 260" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 360 260" className={className} aria-hidden="true">
       <path
         d="M44 136 C40 70 112 22 190 28 C264 34 326 84 318 152 C310 212 252 244 176 240 C104 236 48 198 44 136Z"
         fill="#efe3fb"
@@ -448,9 +457,10 @@ export function Wave({ className, flip = false }: { className?: string; flip?: b
 
 /** The heartbeat line on the casualty card. */
 export function Heartbeat({ className }: SceneProps) {
+  const scene = useScene<SVGSVGElement>()
   const trace = "M0 20 H70 l8 -8 l8 8 h18 l9 -18 l12 34 l10 -24 l7 8 H210 l8 -8 l8 8 h18 l9 -18 l12 34 l10 -24 l7 8 H320"
   return (
-    <svg viewBox="0 0 320 40" preserveAspectRatio="none" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 320 40" preserveAspectRatio="none" className={className} aria-hidden="true">
       <path d={trace} fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="2" strokeLinejoin="round" />
       <path
         d={trace}
@@ -468,10 +478,11 @@ export function Heartbeat({ className }: SceneProps) {
 
 /** Small drifting marks behind a section: pluses, hearts, sparkles, rings. */
 export function Doodles({ className, tone = "light" }: SceneProps & { tone?: "light" | "dark" }) {
+  const scene = useScene<SVGSVGElement>()
   const a = tone === "dark" ? "#b596ff" : PURPLE
   const b = tone === "dark" ? "#e58cc4" : PINK
   return (
-    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
+    <svg ref={scene} data-scene="" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
       <g opacity={tone === "dark" ? 0.5 : 0.55}>
         <g className="anim-float" style={vars({ "--dur": "9s" })}>
           <Plus x={90} y={120} size={9} stroke={a} width={3.5} />

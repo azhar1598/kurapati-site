@@ -35,6 +35,35 @@ function observeReveal(node: HTMLElement) {
   return () => sharedObserver?.unobserve(node)
 }
 
+let sceneObserver: IntersectionObserver | null = null
+
+/**
+ * Marks an illustration `data-inview` only while it is near the viewport.
+ * The CSS pauses its animations otherwise, so off-screen scenes cost nothing.
+ */
+export function useScene<T extends Element>() {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (typeof IntersectionObserver === "undefined") {
+      node.setAttribute("data-inview", "")
+      return
+    }
+    if (!sceneObserver) {
+      sceneObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) entry.target.toggleAttribute("data-inview", entry.isIntersecting)
+        },
+        { rootMargin: "120px 0px" },
+      )
+    }
+    sceneObserver.observe(node)
+    return () => sceneObserver?.unobserve(node)
+  }, [])
+  return ref
+}
+
 function delayStyle(delay: number | undefined, style?: CSSProperties): CSSProperties | undefined {
   if (!delay) return style
   return { ...style, "--reveal-delay": `${delay}ms` } as CSSProperties

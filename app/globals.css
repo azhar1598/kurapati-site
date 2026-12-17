@@ -682,6 +682,12 @@ html[lang="te"] .accent-underline {
   }
 }
 
+/* Illustrations only animate while on screen; useScene sets data-inview. */
+[data-scene]:not([data-inview]),
+[data-scene]:not([data-inview]) * {
+  animation-play-state: paused !important;
+}
+
 /* Scroll reveals wait for script. If it never arrives, the failsafe shows the content. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   [data-reveal]:not([data-revealed]) {
